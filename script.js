@@ -4,19 +4,6 @@ const root = document.documentElement;
 const palette = $('#palette');
 const input = $('#palette-input');
 const list = $('#palette-list');
-const toast = $('#toast');
-
-/* ---------- Bio length ---------- */
-function setBio(length) {
-  const long = length === 'long';
-  $('#bio-short').parentElement.classList.toggle('show-long', long);
-  document.querySelectorAll('[data-bio]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.bio === length));
-  });
-}
-document.querySelectorAll('[data-bio]').forEach((button) => {
-  button.addEventListener('click', () => setBio(button.dataset.bio));
-});
 
 /* ---------- Actions ---------- */
 function toggleTheme() {
@@ -53,24 +40,6 @@ document.querySelectorAll('.rows li').forEach((row) => {
   });
 });
 
-let toastTimer;
-function notify(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-}
-
-async function copyEmail() {
-  const email = $('a[href^="mailto:"]').getAttribute('href').replace('mailto:', '');
-  try {
-    await navigator.clipboard.writeText(email);
-    notify('Email copied');
-  } catch (e) {
-    notify(email);
-  }
-}
-
 const jumpTo = (id) => () => document.getElementById(id).scrollIntoView();
 
 /* ---------- Command list ----------
@@ -83,12 +52,8 @@ const linkCommands = [...document.querySelectorAll('a[data-command]')].map((link
 
 const commands = [
   { label: 'Switch light / dark', group: 'Theme', run: toggleTheme },
-  { label: 'Copy email address', group: 'Contact', run: copyEmail },
   { label: 'Go to projects', group: 'Jump', run: jumpTo('projects') },
-  { label: 'Go to experience', group: 'Jump', run: jumpTo('experience') },
-  { label: 'Go to education', group: 'Jump', run: jumpTo('education') },
-  { label: 'Go to certifications', group: 'Jump', run: jumpTo('certifications') },
-  { label: 'Read the long bio', group: 'Jump', run: () => { setBio('long'); scrollTo(0, 0); } },
+  { label: 'Go to skills', group: 'Jump', run: jumpTo('skills') },
   ...linkCommands,
 ];
 

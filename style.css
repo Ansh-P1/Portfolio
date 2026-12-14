@@ -39,8 +39,7 @@ header {
 }
 h1 { font-size: 1.7rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.1rem; margin-bottom: 0.9rem; scroll-margin-top: 2rem; }
-section, footer { margin-bottom: 3.25rem; scroll-margin-top: 2rem; }
-p + p { margin-top: 1rem; }
+section { margin-bottom: 3.25rem; scroll-margin-top: 2rem; }
 
 a {
   color: inherit;
@@ -72,19 +71,6 @@ kbd {
   .hint-touch { display: inline; border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.8rem; }
 }
 
-.bio-bar {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 1.25rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.bio-bar button { color: var(--muted); padding: 0.3rem 0; margin-left: 1rem; border-bottom: 1px solid transparent; margin-bottom: -1px; }
-.bio-bar button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--text); }
-.js .bio-long { display: none; }
-.js .show-long .bio-long { display: block; animation: rise 0.25s ease-out; }
-.js .show-long #bio-short { display: none; }
-
 ul { list-style: none; }
 
 .rows li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
@@ -92,14 +78,12 @@ ul { list-style: none; }
 .rows p { color: var(--muted); font-size: 0.95rem; }
 .meta { color: var(--muted); font-size: 0.8rem; }
 
-.lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.25rem 0; }
-.lines .meta { white-space: nowrap; }
-
-footer { margin-bottom: 0; }
-footer p { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+dt { color: var(--muted); font-size: 0.8rem; }
+dd { margin-bottom: 0.75rem; }
+section:last-child { margin-bottom: 0; }
 
 /* Theme button: shows the sun in dark mode and the moon in light mode */
-.header-actions { align-items: center; gap: 0.75rem; }
+.header-actions { display: flex; align-items: center; gap: 0.75rem; }
 .theme-button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--muted); border-radius: 50%; }
 .theme-button:hover { color: var(--accent); }
 .theme-button svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -167,22 +151,6 @@ dialog::backdrop { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(3px); }
 #palette-list li[aria-selected="true"] { background: var(--line); }
 #palette-list li span:last-child { color: var(--muted); font-size: 0.8rem; }
 #palette-list li.empty { color: var(--muted); cursor: default; }
-
-#toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  translate: -50% 1rem;
-  background: var(--text);
-  color: var(--bg);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, translate 0.2s;
-}
-#toast.show { opacity: 1; translate: -50% 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 
