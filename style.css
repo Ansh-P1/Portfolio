@@ -20,12 +20,12 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font: 17px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font: 16px/1.6 "Segoe UI Variable Text", system-ui, -apple-system, Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 main {
-  max-width: 40rem;
+  max-width: 58rem;
   margin: 0 auto;
   padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 4rem;
 }
@@ -37,9 +37,19 @@ header {
   gap: 1rem;
   margin-bottom: 2rem;
 }
-h1 { font-size: 1.7rem; letter-spacing: -0.01em; }
-h2 { font-size: 1.1rem; margin-bottom: 0.9rem; scroll-margin-top: 2rem; }
-section { margin-bottom: 3.25rem; scroll-margin-top: 2rem; }
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--text) 35%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+h3 { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
+h4 { font-size: 1.15rem; letter-spacing: -0.01em; }
+section { margin-bottom: 4rem; scroll-margin-top: 2rem; }
 
 a {
   color: inherit;
@@ -73,14 +83,38 @@ kbd {
 
 ul { list-style: none; }
 
-.rows li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
-.rows a { font-weight: 700; }
-.rows p { color: var(--muted); font-size: 0.95rem; }
-.meta { color: var(--muted); font-size: 0.8rem; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+#skills .columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 50rem) { #skills .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) {
+  .columns, #skills .columns { grid-template-columns: minmax(0, 1fr); }
+}
 
-dt { color: var(--muted); font-size: 0.8rem; }
-dd { margin-bottom: 0.75rem; }
-section:last-child { margin-bottom: 0; }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--raised) 65%, transparent);
+  transition: translate 0.2s, border-color 0.2s;
+}
+.card.wide { grid-column: 1 / -1; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card h4 a { text-decoration: none; }
+/* The link covers its whole card, so any click on the card opens the project. */
+.card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+article.card:hover { translate: 0 -3px; border-color: var(--accent); }
+article.card h4::after { content: "↗"; position: absolute; top: 1.2rem; right: 1.2rem; color: var(--muted); }
+article.card:hover h4::after { color: var(--accent); }
+article.card h4 { padding-right: 1.5rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+.chips li { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.65rem; }
+.skill .chips { margin-top: 0; }
+section:last-child, section:last-child .columns, #projects .columns:last-child { margin-bottom: 0; }
 
 /* Theme button: shows the sun in dark mode and the moon in light mode */
 .header-actions { display: flex; align-items: center; gap: 0.75rem; }
@@ -107,11 +141,7 @@ main { position: relative; z-index: 1; }
 }
 #glow.on { opacity: 1; }
 @media (hover: hover) {
-  .rows li {
-    margin: 0 -0.9rem;
-    padding-inline: 0.9rem;
-    background: radial-gradient(260px circle at var(--row-x, -999px) var(--row-y, -999px), var(--glow-row), transparent 70%);
-  }
+  .card { background-image: radial-gradient(260px circle at var(--row-x, -999px) var(--row-y, -999px), var(--glow-row), transparent 70%); }
 }
 
 /* Command palette */

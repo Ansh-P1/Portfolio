@@ -27,7 +27,7 @@ document.addEventListener('pointermove', (event) => {
 });
 root.addEventListener('pointerleave', () => glow.classList.remove('on'));
 
-document.querySelectorAll('.rows li').forEach((row) => {
+document.querySelectorAll('.card').forEach((row) => {
   row.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const box = row.getBoundingClientRect();
