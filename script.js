@@ -27,6 +27,32 @@ function toggleTheme() {
   try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
 }
 
+$('[data-toggle-theme]').addEventListener('click', toggleTheme);
+
+/* ---------- Cursor glow ---------- */
+const glow = $('#glow');
+
+document.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse') return;
+  glow.style.setProperty('--x', `${event.clientX}px`);
+  glow.style.setProperty('--y', `${event.clientY}px`);
+  glow.classList.add('on');
+});
+root.addEventListener('pointerleave', () => glow.classList.remove('on'));
+
+document.querySelectorAll('.rows li').forEach((row) => {
+  row.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const box = row.getBoundingClientRect();
+    row.style.setProperty('--row-x', `${event.clientX - box.left}px`);
+    row.style.setProperty('--row-y', `${event.clientY - box.top}px`);
+  });
+  row.addEventListener('pointerleave', () => {
+    row.style.removeProperty('--row-x');
+    row.style.removeProperty('--row-y');
+  });
+});
+
 let toastTimer;
 function notify(message) {
   toast.textContent = message;
