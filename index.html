@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansh Ahuja</title>
+  <meta name="description" content="Ansh Ahuja: projects and skills.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1b19'/><text x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23f2efe8'>A</text></svg>">
+  <script>
+    // Apply a saved theme before the page paints, so it never flashes.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ansh Ahuja</h1>
+      <button type="button" class="kbd-button js-only" data-open-palette aria-haspopup="dialog">
+        <span class="hint-desktop"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
+        <span class="hint-touch">Menu</span>
+      </button>
+    </header>
+
+    <section aria-label="Bio">
+      <div class="bio-bar js-only">
+        <span>Bio</span>
+        <div role="group" aria-label="Bio length">
+          <button type="button" data-bio="short" aria-pressed="true">Default</button>
+          <button type="button" data-bio="long" aria-pressed="false">Long</button>
+        </div>
+      </div>
+
+      <div id="bio-short">
+        <p>I build AI and machine learning projects, mostly in Python.</p>
+      </div>
+
+      <div id="bio-long" class="bio-long">
+        <p>Most of what I make sits where machine learning meets a real problem.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="rows">
+        <li>
+          <a href="https://github.com/Ansh-P1/bipartisan-bot" data-command="Bipartisan Bot">Bipartisan Bot</a>
+          <p>Two AI agents debate Indian policy from the right and the left, then a moderator gives a fact-checked summary.</p>
+          <span class="meta">LangGraph, Claude, Tavily</span>
+        </li>
+        <li>
+          <a href="https://github.com/Ansh-P1/truthguard-arbiter-x" data-command="TruthGuard">TruthGuard</a>
+          <p>Question answering over documents that contradict each other. A rule engine, not the model, decides which one wins.</p>
+          <span class="meta">Python, multi-agent, Streamlit</span>
+        </li>
+        <li>
+          <a href="https://github.com/Ansh-P1/YUBI-AuditVox" data-command="voiceguard">voiceguard</a>
+          <p>A safety audit for AI voice agents in banking that flags the exact turn where a call broke the rules.</p>
+          <span class="meta">Python, Docker</span>
+        </li>
+        <li>
+          <a href="https://github.com/Ansh-P1/Solar-Roofing" data-command="Solar Roofing">Solar Roofing</a>
+          <p>Finds usable rooftop area in satellite imagery and estimates solar potential and return on investment.</p>
+          <span class="meta">PyTorch, YOLOv8, Streamlit</span>
+        </li>
+        <li>
+          <a href="https://github.com/SARANGSSP/Dr.Doc" data-command="Dr.Doc">Dr.Doc</a>
+          <p>Turns PDFs into study material, with highlighted key sentences and exam-style questions.</p>
+          <span class="meta">Flask, Gemini, PyMuPDF</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href="mailto:you@example.com" data-command="Send me an email">Email</a>
+        <a href="https://github.com/Ansh-P1" data-command="Open GitHub">GitHub</a>
+      </p>
+    </footer>
+  </main>
+
+  <dialog id="palette" aria-label="Command menu">
+    <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+    <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
