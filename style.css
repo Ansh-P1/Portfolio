@@ -1,14 +1,14 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#faf8f3, #1c1b19);
-  --raised: light-dark(#ffffff, #262522);
-  --text: light-dark(#23211d, #e8e5de);
-  --muted: light-dark(#6d695f, #99958a);
-  --line: light-dark(#e4e0d6, #35332e);
-  --accent: light-dark(#b4481f, #f0906a);
+  --bg: light-dark(#faf8f3, #0f1b33);
+  --raised: light-dark(#ffffff, #172544);
+  --text: light-dark(#23211d, #e2e8f5);
+  --muted: light-dark(#6d695f, #95a3c0);
+  --line: light-dark(#e4e0d6, #27375c);
+  --accent: light-dark(#b4481f, #7cc4ff);
   /* Cursor glow. The last two hex digits are the strength. */
-  --glow: light-dark(#f08a3c38, #f0906a24);
-  --glow-row: light-dark(#f08a3c1f, #f0906a17);
+  --glow: light-dark(#f08a3c38, #4f8cff2e);
+  --glow-row: light-dark(#f08a3c1f, #4f8cff1c);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
