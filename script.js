@@ -272,6 +272,10 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     pointer.classList.add('press');
     if (calmMotion()) return;
+    // Ink only on a project stamp, or on empty space inside the opened project description.
+    const hit = event.target.closest?.('.stamp');
+    const inDetails = event.target.closest?.('#visa-details') && !event.target.closest('a, button');
+    if (!hit && !inDetails) return;
     const print = document.createElement('div');
     print.className = 'print';
     print.style.left = `${event.clientX - 60}px`;
