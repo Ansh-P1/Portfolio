@@ -123,7 +123,7 @@ visa.addEventListener('close', () => {
 });
 visa.addEventListener('cancel', (event) => { event.preventDefault(); closeVisa(); });
 $('.visa-close').addEventListener('click', closeVisa);
-document.querySelectorAll('.stamp').forEach((stamp) => stamp.addEventListener('click', () => openVisa(stamp)));
+document.querySelectorAll('.stamp').forEach((stamp) => stamp.addEventListener('click', () => (window.stampThenOpen || ((s, go) => go()))(stamp, () => openVisa(stamp))));
 
 const jumpTo = (id) => () => document.getElementById(id).scrollIntoView();
 
@@ -273,16 +273,19 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     return print;
   };
 
-  // When a project opens and its stamp settles in the corner, the stamp comes down on it and leaves today's date.
-  const visa = $('#visa');
-  const visaStamp = $('#visa-stamp');
-  let timer;
-  const stampIt = () => {
-    if (!visa.open) return;
-    const box = visaStamp.getBoundingClientRect();
+  // Clicking a project stamp: the stamp tool comes down on it and leaves today's date, then the project opens.
+  let busy = false;
+  window.stampThenOpen = (stamp, open) => {
+    if (busy) return;
+    busy = true;
+    const box = stamp.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
-    if (calmMotion()) { makePrint(x, y).classList.add('keep'); return; }
+    if (calmMotion()) {
+      makePrint(x, y);
+      setTimeout(() => { holder.querySelectorAll('.print').forEach((el) => el.remove()); busy = false; open(); }, 500);
+      return;
+    }
     const drop = document.createElement('div');
     drop.className = 'stamp-drop';
     drop.style.left = `${x}px`;
@@ -292,16 +295,16 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     const fall = drop.animate([
       { transform: 'translateY(-90px) rotate(-8deg)', opacity: 0 },
       { transform: 'translateY(-14px)', opacity: 1, offset: 0.3 },
-      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.4 },
-      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.52 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.45 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.6 },
       { transform: 'translateY(-70px) rotate(6deg)', opacity: 0 }
-    ], { duration: 1100, easing: 'ease-out' });
-    setTimeout(() => { if (visa.open) makePrint(x, y).classList.add('keep'); }, 440);
+    ], { duration: 1000, easing: 'ease-out' });
+    setTimeout(() => makePrint(x, y), 380);
+    setTimeout(() => {
+      holder.querySelectorAll('.print').forEach((el) => el.remove());
+      busy = false;
+      open();
+    }, 1150);
     fall.onfinish = () => drop.remove();
   };
-  new MutationObserver(() => {
-    clearTimeout(timer);
-    holder.querySelectorAll('.print, .stamp-drop').forEach((el) => el.remove());
-    if (visa.open) timer = setTimeout(stampIt, calmMotion() ? 200 : 1450);
-  }).observe(visa, { attributes: true, attributeFilter: ['open'] });
 })();
