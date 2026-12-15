@@ -81,6 +81,7 @@ function openVisa(stamp) {
   source = stamp;
   closing = false;
   visaStamp.className = stamp.className.replace('stamp ', '');
+  visa.className = visaStamp.className; // carries the stamp's ink color to the whole page
   visaStamp.innerHTML = stamp.innerHTML;
   visaDetails.replaceChildren(stamp.nextElementSibling.content.cloneNode(true));
   visa.showModal();
@@ -97,8 +98,7 @@ function openVisa(stamp) {
     [{ transform: start }, { transform: middle, offset: 0.4 }, { transform: middle, offset: 0.65 }, { transform: 'none' }],
     { duration: 1300, easing: 'ease-in-out' },
   );
-  const background = getComputedStyle(visa).backgroundColor;
-  visa.animate([{ backgroundColor: 'transparent' }, { backgroundColor: background }], { duration: 450 });
+  $('.visa-sky').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 });
   visaDetails.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
     { duration: 400, delay: 1100, fill: 'backwards' });
 }
@@ -109,6 +109,7 @@ async function closeVisa() {
   if (!calm.matches) {
     visa.scrollTop = 0;
     visaDetails.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+    $('.visa-sky').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'forwards' });
     const back = visaStamp.animate([{ transform: 'none' }, { transform: overSource() }],
       { duration: 450, easing: 'ease-in-out', fill: 'forwards' });
     await back.finished.catch(() => {});
