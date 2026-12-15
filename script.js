@@ -309,6 +309,11 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     print.style.left = 'calc(50% - 3.75rem)';
     print.style.top = 'calc(50% - 3.75rem)';
     visaStamp.append(print);
+    // Once the description has settled and been read for a moment, the print fades away.
+    setTimeout(() => {
+      if (!print.isConnected) return;
+      print.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).onfinish = () => print.remove();
+    }, 2400);
   };
   $('#visa').addEventListener('close', () => visaStamp.querySelectorAll('.print, .stamp-drop').forEach((el) => el.remove()));
   window.stampThenOpen = (stamp, open) => {
