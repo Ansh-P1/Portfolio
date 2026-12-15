@@ -291,22 +291,18 @@ li:nth-child(even) > .stamp { --tilt: 1.5deg; }
 #visa-stamp { --tilt: -2deg; position: relative; z-index: 2; }
 /* the sky, tinted with the color of the stamp that was opened */
 .visa-sky { position: fixed; inset: 0; z-index: 0; background: var(--glows), var(--stars), var(--sky); }
-.visa-sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 34rem at 10% 6%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 70%); }
 #visa-details {
-  padding: 2rem 2.25rem 2.25rem; border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--ink) 40%, var(--line));
-  background:
-    linear-gradient(155deg, color-mix(in srgb, var(--ink) 20%, transparent), transparent 60%),
-    color-mix(in srgb, var(--raised) 66%, transparent);
+  padding: 2rem 2.25rem 2.25rem; border-radius: 16px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--raised) 86%, transparent);
   backdrop-filter: blur(10px);
-  box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35);
 }
-#visa-details h2 { font-size: 2.4rem; letter-spacing: -0.02em; text-transform: none; margin-bottom: 0.75rem;
-  background: linear-gradient(100deg, var(--text) 30%, var(--ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#visa-details h2 { font-size: 2.4rem; letter-spacing: -0.02em; text-transform: none; margin-bottom: 0.75rem; }
 #visa-details h3 { margin-top: 1.75rem; color: var(--ink); }
-.points li { padding: 0.45rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.points li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
 .summary { font-size: 1.1rem; }
-.insight { border-left: 3px solid var(--ink); padding: 0.6rem 1rem; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 16%, transparent), transparent); }
+.insight { border-left: 3px solid var(--ink); padding: 0.2rem 0 0.2rem 1rem; }
 .used li { padding: 0.3rem 0; color: var(--muted); }
 .used strong { display: inline-block; margin-right: 0.4rem; color: var(--text); }
 .visit, .soon { display: inline-block; margin-top: 2rem; }
