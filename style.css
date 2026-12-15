@@ -1,16 +1,16 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#dcecf4, #2a0509);
+  --bg: light-dark(#dcecf4, #1c1a19);
   /* Day: a pale sky warming to cream near the horizon. Night: deep navy rising to indigo. */
-  --sky: linear-gradient(light-dark(#b1ddf1, #1d0308), light-dark(#d9ebf4, #2d060d) 58%, light-dark(#f5d6c2, #3b0912));
-  --raised: light-dark(#fffaf7, #3d0a14);
-  --text: light-dark(#2a0f14, #f7ebe6);
-  --muted: light-dark(#6b4c52, #d1aca8);
-  --line: light-dark(#c9d3da, #7a2d38);
+  --sky: linear-gradient(light-dark(#b1ddf1, #161413), light-dark(#d9ebf4, #1f1c1a) 58%, light-dark(#f5d6c2, #292422));
+  --raised: light-dark(#fffaf7, #2a2725);
+  --text: light-dark(#2a0f14, #f2ede8);
+  --muted: light-dark(#6b4c52, #bab1a8);
+  --line: light-dark(#c9d3da, #4a433e);
   --accent: light-dark(#016fb9, #f1bf98);
   /* Cursor glow. The last two hex digits are the strength. */
-  --glow: light-dark(#f1bf9866, #f1bf9833);
-  --glow-row: light-dark(#f1bf9840, #f1bf9824);
+  --glow: light-dark(#f1bf9866, #f1bf9826);
+  --glow-row: light-dark(#f1bf9840, #f1bf9818);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -149,7 +149,7 @@ html { scrollbar-gutter: stable; }
 #takeoff { display: none; }
 .js #takeoff {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
-  background: linear-gradient(light-dark(#8cc9e8, #1d0308), light-dark(#b1ddf1, #2d060d) 62%, light-dark(#f1c9a8, #3b0912));
+  background: linear-gradient(light-dark(#8cc9e8, #161413), light-dark(#b1ddf1, #1f1c1a) 62%, light-dark(#f1c9a8, #292422));
   transition: opacity 0.7s ease 0.5s;
 }
 .js:has(#takeoff:not(.gone)) body { overflow: hidden; }
