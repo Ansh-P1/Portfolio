@@ -268,20 +268,21 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
       <text x="60" y="38" font-size="8" letter-spacing="2.5">PORTFOLIO</text>
       <text x="60" y="66" font-size="17" font-weight="700" letter-spacing="1.5">VISITED</text>
       <text x="60" y="86" font-size="8.5" letter-spacing="1">${today}</text></svg>`;
-    print.addEventListener('animationend', () => print.remove());
+    print.addEventListener('animationend', () => { if (!print.classList.contains('keep')) print.remove(); });
     holder.append(print);
-    while (holder.querySelectorAll('.print').length > 10) holder.querySelector('.print').remove();
+    return print;
   };
 
-  document.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    // Only empty background takes ink, never text: the open project's backdrop, or the page margins.
-    const t = event.target;
-    const inVisa = t.closest?.('#visa') && !t.closest('#visa-details, #visa-stamp, .visa-close');
-    const bare = !document.querySelector('#visa[open]') && [document.documentElement, document.body, document.querySelector('main')].includes(t);
-    if (!inVisa && !bare) return;
-    const { clientX: x, clientY: y } = event;
-    if (calmMotion()) { makePrint(x, y); return; }
+  // When a project opens and its stamp settles in the corner, the stamp comes down on it and leaves today's date.
+  const visa = $('#visa');
+  const visaStamp = $('#visa-stamp');
+  let timer;
+  const stampIt = () => {
+    if (!visa.open) return;
+    const box = visaStamp.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    if (calmMotion()) { makePrint(x, y).classList.add('keep'); return; }
     const drop = document.createElement('div');
     drop.className = 'stamp-drop';
     drop.style.left = `${x}px`;
@@ -289,13 +290,18 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     drop.append(art.cloneNode(true));
     holder.append(drop);
     const fall = drop.animate([
-      { transform: 'translateY(-80px) rotate(-8deg)', opacity: 0 },
+      { transform: 'translateY(-90px) rotate(-8deg)', opacity: 0 },
       { transform: 'translateY(-14px)', opacity: 1, offset: 0.3 },
       { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.4 },
       { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.52 },
-      { transform: 'translateY(-60px) rotate(6deg)', opacity: 0 }
-    ], { duration: 1000, easing: 'ease-out' });
-    setTimeout(() => makePrint(x, y), 400);
+      { transform: 'translateY(-70px) rotate(6deg)', opacity: 0 }
+    ], { duration: 1100, easing: 'ease-out' });
+    setTimeout(() => { if (visa.open) makePrint(x, y).classList.add('keep'); }, 440);
     fall.onfinish = () => drop.remove();
-  });
+  };
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    holder.querySelectorAll('.print, .stamp-drop').forEach((el) => el.remove());
+    if (visa.open) timer = setTimeout(stampIt, calmMotion() ? 200 : 1450);
+  }).observe(visa, { attributes: true, attributeFilter: ['open'] });
 })();
