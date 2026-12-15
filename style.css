@@ -2,7 +2,7 @@
   color-scheme: light dark;
   --bg: light-dark(#dcecf4, #1c1a19);
   /* Day: a pale sky warming to cream near the horizon. Night: deep navy rising to indigo. */
-  --sky: linear-gradient(light-dark(#b1ddf1, #161413), light-dark(#d9ebf4, #1f1c1a) 58%, light-dark(#f5d6c2, #292422));
+  --sky: linear-gradient(light-dark(#b1ddf1, #131110), light-dark(#d9ebf4, #26201d) 55%, light-dark(#f5d6c2, #43342b));
   --raised: light-dark(#fffaf7, #2a2725);
   --text: light-dark(#2a0f14, #f2ede8);
   --muted: light-dark(#6b4c52, #bab1a8);
@@ -149,7 +149,7 @@ html { scrollbar-gutter: stable; }
 #takeoff { display: none; }
 .js #takeoff {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
-  background: linear-gradient(light-dark(#8cc9e8, #161413), light-dark(#b1ddf1, #1f1c1a) 62%, light-dark(#f1c9a8, #292422));
+  background: linear-gradient(light-dark(#8cc9e8, #131110), light-dark(#b1ddf1, #26201d) 62%, light-dark(#f1c9a8, #43342b));
   transition: opacity 0.7s ease 0.5s;
 }
 .js:has(#takeoff:not(.gone)) body { overflow: hidden; }
@@ -177,7 +177,7 @@ html { scrollbar-gutter: stable; }
 .status i { display: inline-block; width: 0.3rem; height: 0.3rem; margin-left: 0.35rem; border-radius: 50%; background: currentColor; animation: dot 1.2s infinite; }
 .status i:nth-child(3) { animation-delay: 0.2s; }
 .status i:nth-child(4) { animation-delay: 0.4s; }
-.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, transparent); animation: drift linear infinite; }
+.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, #f1bf9816); animation: drift linear infinite; }
 .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
 .cloud::before { width: 3.6rem; height: 3.6rem; left: 1.3rem; top: -1.6rem; }
 .cloud::after { width: 2.6rem; height: 2.6rem; left: 4.6rem; top: -1rem; }
@@ -198,11 +198,11 @@ html { scrollbar-gutter: stable; }
 
 /* ---------- Day and night sky behind the page ---------- */
 :root {
-  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#f1bf98b3, transparent), transparent 72%),
-    radial-gradient(ellipse 70rem 18rem at 50% 108%, transparent, transparent 70%),
-    radial-gradient(ellipse 15rem 2.6rem at 10% 16%, light-dark(#ffffffb3, transparent), transparent),
-    radial-gradient(ellipse 11rem 2.2rem at 84% 46%, light-dark(#ffffff99, transparent), transparent),
-    radial-gradient(ellipse 13rem 2.4rem at 18% 78%, light-dark(#ffffff80, transparent), transparent);
+  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#f1bf98b3, #f1bf9826), transparent 72%),
+    radial-gradient(ellipse 70rem 18rem at 50% 108%, light-dark(transparent, #f1bf9824), transparent 70%),
+    radial-gradient(ellipse 15rem 2.6rem at 10% 16%, light-dark(#ffffffb3, #f1bf9816), transparent),
+    radial-gradient(ellipse 11rem 2.2rem at 84% 46%, light-dark(#ffffff99, #f1bf9812), transparent),
+    radial-gradient(ellipse 13rem 2.4rem at 18% 78%, light-dark(#ffffff80, #f1bf9810), transparent);
   --stars: radial-gradient(circle 1.5px at 6% 12%, transparent 98%, transparent),
     radial-gradient(circle 1px at 15% 40%, transparent 98%, transparent),
     radial-gradient(circle 2px at 24% 8%, transparent 98%, transparent),
