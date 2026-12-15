@@ -273,6 +273,32 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     return print;
   };
 
+  // Clicking empty background (the open project's backdrop, or the page margins) stamps there. Never on text.
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const t = event.target;
+    const inVisa = t.closest?.('#visa') && !t.closest('#visa-details, #visa-stamp, .visa-close');
+    const bare = !document.querySelector('#visa[open]') && [document.documentElement, document.body, document.querySelector('main')].includes(t);
+    if (!inVisa && !bare) return;
+    const { clientX: x, clientY: y } = event;
+    if (calmMotion()) { makePrint(x, y); return; }
+    const drop = document.createElement('div');
+    drop.className = 'stamp-drop';
+    drop.style.left = `${x}px`;
+    drop.style.top = `${y}px`;
+    drop.append(art.cloneNode(true));
+    holder.append(drop);
+    const fall = drop.animate([
+      { transform: 'translateY(-80px) rotate(-8deg)', opacity: 0 },
+      { transform: 'translateY(-14px)', opacity: 1, offset: 0.3 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.4 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.52 },
+      { transform: 'translateY(-60px) rotate(6deg)', opacity: 0 }
+    ], { duration: 1000, easing: 'ease-out' });
+    setTimeout(() => makePrint(x, y), 400);
+    fall.onfinish = () => drop.remove();
+  });
+
   // Clicking a project stamp: the stamp tool comes down on it and leaves today's date, then the project opens.
   let busy = false;
   window.stampThenOpen = (stamp, open) => {
