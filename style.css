@@ -320,14 +320,16 @@ li:nth-child(even) > .stamp { --tilt: 1.5deg; }
 }
 @media (max-width: 36rem) { .stamps { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Rubber-stamp cursor (mouse only) ---------- */
+/* ---------- Orange cursor + stamp drop (mouse only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html, html * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23f08a24' stroke='%237a3512' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
+  a, a *, button, button *, .stamp, .stamp *, [role="option"], summary { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23d9660f' stroke='%237a3512' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
+  input, textarea { cursor: text; }
+}
 #stamp-cursor { position: fixed; inset: auto; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; }
-.stamp-pointer { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.15s; will-change: transform; }
-.stamp-pointer.on { opacity: 1; }
-.stamp-pointer svg { position: absolute; left: -26px; top: -42px; overflow: visible; transform-origin: 26px 42px; transition: transform 0.12s ease-out; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.25)); }
-.stamp-pointer.hot svg { transform: translate(-1px, -5px) rotate(-6deg); }
-.stamp-pointer.press svg { transform: translateY(5px) scale(0.95); transition-duration: 0.06s; }
-html.stamp-cursor, html.stamp-cursor * { cursor: none !important; }
+.stamp-pointer { display: none; }
+.stamp-drop { position: absolute; width: 0; height: 0; pointer-events: none; }
+.stamp-drop svg { position: absolute; left: -26px; top: -42px; overflow: visible; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.25)); }
 .print { position: absolute; width: 7.5rem; height: 7.5rem; pointer-events: none; color: light-dark(#5e0b15, #f1bf98); animation: print 2.2s ease-out forwards; }
 .print svg { width: 100%; height: 100%; }
 @keyframes print { 0% { opacity: 0; scale: 1.25; } 12% { opacity: 0.9; scale: 1; } 70% { opacity: 0.8; } 100% { opacity: 0; } }

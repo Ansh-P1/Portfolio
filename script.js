@@ -238,16 +238,14 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
   document.querySelector('.hint-desktop kbd').textContent = '⌘';
 }
 
-/* ---------- Rubber-stamp cursor ---------- */
+/* ---------- Stamp drop: clicking a project stamp (or empty description space) stamps today's date ---------- */
 (() => {
   const holder = $('#stamp-cursor');
-  if (!holder || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const pointer = holder.querySelector('.stamp-pointer');
-  const html = document.documentElement;
+  const art = holder?.querySelector('.stamp-pointer svg');
+  if (!holder || !art || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-  let shown = false;
 
-  // The holder lives in the top layer so it stays above the opened project and the menu.
+  // The holder lives in the top layer so the stamp shows above the opened project.
   const raise = () => {
     if (typeof holder.showPopover !== 'function') return;
     if (holder.matches(':popover-open')) holder.hidePopover();
@@ -258,28 +256,12 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     new MutationObserver(raise).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   }
 
-  document.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    pointer.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-    // The stamp only appears over a project stamp or empty space in the opened description.
-    const over = !!(event.target.closest?.('.stamp') || (event.target.closest?.('#visa-details') && !event.target.closest('a, button')));
-    if (over !== shown) { shown = over; pointer.classList.toggle('on', over); html.classList.toggle('stamp-cursor', over); }
-  });
-  document.documentElement.addEventListener('pointerleave', () => { shown = false; pointer.classList.remove('on'); html.classList.remove('stamp-cursor'); });
-
   const ring = (r, w) => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
-  document.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    pointer.classList.add('press');
-    if (calmMotion()) return;
-    // Ink only on a project stamp, or on empty space inside the opened project description.
-    const hit = event.target.closest?.('.stamp');
-    const inDetails = event.target.closest?.('#visa-details') && !event.target.closest('a, button');
-    if (!hit && !inDetails) return;
+  const makePrint = (x, y) => {
     const print = document.createElement('div');
     print.className = 'print';
-    print.style.left = `${event.clientX - 60}px`;
-    print.style.top = `${event.clientY - 60}px`;
+    print.style.left = `${x - 60}px`;
+    print.style.top = `${y - 60}px`;
     print.style.rotate = `${Math.round(Math.random() * 24 - 12)}deg`;
     print.innerHTML = `<svg viewBox="0 0 120 120" font-family="Cascadia Mono, Consolas, monospace" text-anchor="middle" fill="currentColor">
       ${ring(56, 3.5)}${ring(47, 1.5)}
@@ -289,8 +271,29 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     print.addEventListener('animationend', () => print.remove());
     holder.append(print);
     while (holder.querySelectorAll('.print').length > 10) holder.querySelector('.print').remove();
+  };
+
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const hit = event.target.closest?.('.stamp');
+    const inDetails = event.target.closest?.('#visa-details') && !event.target.closest('a, button');
+    if (!hit && !inDetails) return;
+    const { clientX: x, clientY: y } = event;
+    if (calmMotion()) { makePrint(x, y); return; }
+    const drop = document.createElement('div');
+    drop.className = 'stamp-drop';
+    drop.style.left = `${x}px`;
+    drop.style.top = `${y}px`;
+    drop.append(art.cloneNode(true));
+    holder.append(drop);
+    const fall = drop.animate([
+      { transform: 'translateY(-80px) rotate(-8deg)', opacity: 0 },
+      { transform: 'translateY(-14px)', opacity: 1, offset: 0.3 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.4 },
+      { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.52 },
+      { transform: 'translateY(-60px) rotate(6deg)', opacity: 0 }
+    ], { duration: 1000, easing: 'ease-out' });
+    setTimeout(() => makePrint(x, y), 400);
+    fall.onfinish = () => drop.remove();
   });
-  const release = () => pointer.classList.remove('press');
-  document.addEventListener('pointerup', release);
-  document.addEventListener('pointercancel', release);
 })();
