@@ -1,16 +1,16 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#e6f3fd, #0f1b33);
+  --bg: light-dark(#e6f3fd, #17123d);
   /* Day: a pale sky warming to cream near the horizon. Night: deep navy rising to indigo. */
-  --sky: linear-gradient(light-dark(#bde1ff, #070d24), light-dark(#e6f4ff, #0f1b38) 55%, light-dark(#fff3da, #1b2a58));
-  --raised: light-dark(#ffffff, #172544);
-  --text: light-dark(#23211d, #e2e8f5);
-  --muted: light-dark(#6d695f, #95a3c0);
-  --line: light-dark(#e4e0d6, #27375c);
-  --accent: light-dark(#b4481f, #7cc4ff);
+  --sky: linear-gradient(light-dark(#bde1ff, #0b0830), light-dark(#e6f4ff, #1e1860) 55%, light-dark(#fff3da, #553384));
+  --raised: light-dark(#ffffff, #241e5a);
+  --text: light-dark(#23211d, #efeaff);
+  --muted: light-dark(#6d695f, #b0a9dc);
+  --line: light-dark(#e4e0d6, #3d3580);
+  --accent: light-dark(#b4481f, #c0b2ff);
   /* Cursor glow. The last two hex digits are the strength. */
-  --glow: light-dark(#f08a3c38, #4f8cff2e);
-  --glow-row: light-dark(#f08a3c1f, #4f8cff1c);
+  --glow: light-dark(#f08a3c38, #a07bff33);
+  --glow-row: light-dark(#f08a3c1f, #a07bff22);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -149,7 +149,7 @@ html { scrollbar-gutter: stable; }
 #takeoff { display: none; }
 .js #takeoff {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
-  background: linear-gradient(light-dark(#5fb8ff, #050b1f), light-dark(#cfeaff, #111e47) 62%, light-dark(#fff1cf, #22305f));
+  background: linear-gradient(light-dark(#5fb8ff, #0b0830), light-dark(#cfeaff, #1e1860) 62%, light-dark(#fff1cf, #5a3487));
   transition: opacity 0.7s ease 0.5s;
 }
 .js:has(#takeoff:not(.gone)) body { overflow: hidden; }
@@ -177,7 +177,7 @@ html { scrollbar-gutter: stable; }
 .status i { display: inline-block; width: 0.3rem; height: 0.3rem; margin-left: 0.35rem; border-radius: 50%; background: currentColor; animation: dot 1.2s infinite; }
 .status i:nth-child(3) { animation-delay: 0.2s; }
 .status i:nth-child(4) { animation-delay: 0.4s; }
-.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, #8fa4e61f); animation: drift linear infinite; }
+.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, #c9aaff24); animation: drift linear infinite; }
 .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
 .cloud::before { width: 3.6rem; height: 3.6rem; left: 1.3rem; top: -1.6rem; }
 .cloud::after { width: 2.6rem; height: 2.6rem; left: 4.6rem; top: -1rem; }
@@ -198,7 +198,8 @@ html { scrollbar-gutter: stable; }
 
 /* ---------- Day and night sky behind the page ---------- */
 :root {
-  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#fff3a8d9, #a9b8ff26), transparent 72%),
+  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#fff3a8d9, #cdb2ff30), transparent 72%),
+    radial-gradient(ellipse 70rem 20rem at 50% 108%, light-dark(transparent, #ff7fc04d), transparent 70%),
     radial-gradient(ellipse 15rem 2.6rem at 10% 16%, light-dark(#ffffffb3, transparent), transparent),
     radial-gradient(ellipse 11rem 2.2rem at 84% 46%, light-dark(#ffffff99, transparent), transparent),
     radial-gradient(ellipse 13rem 2.4rem at 18% 78%, light-dark(#ffffff80, transparent), transparent);
