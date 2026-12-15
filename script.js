@@ -254,7 +254,6 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     holder.showPopover();
   };
   raise();
-  html.classList.add('stamp-cursor');
   for (const dialog of document.querySelectorAll('dialog')) {
     new MutationObserver(raise).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   }
@@ -262,10 +261,11 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
   document.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     pointer.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-    pointer.classList.toggle('hot', !!event.target.closest?.('a, button, .stamp, [role="option"], input'));
-    if (!shown) { shown = true; pointer.classList.add('on'); }
+    // The stamp only appears over a project stamp or empty space in the opened description.
+    const over = !!(event.target.closest?.('.stamp') || (event.target.closest?.('#visa-details') && !event.target.closest('a, button')));
+    if (over !== shown) { shown = over; pointer.classList.toggle('on', over); html.classList.toggle('stamp-cursor', over); }
   });
-  document.documentElement.addEventListener('pointerleave', () => { shown = false; pointer.classList.remove('on'); });
+  document.documentElement.addEventListener('pointerleave', () => { shown = false; pointer.classList.remove('on'); html.classList.remove('stamp-cursor'); });
 
   const ring = (r, w) => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
   document.addEventListener('pointerdown', (event) => {
