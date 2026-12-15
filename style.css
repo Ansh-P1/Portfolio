@@ -149,10 +149,12 @@ html { scrollbar-gutter: stable; }
   transition: opacity 0.7s ease 0.5s;
 }
 .js:has(#takeoff:not(.gone)) body { overflow: hidden; }
-.flight { width: min(38rem, 94vw); transition: transform 1.3s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.flight { width: min(34rem, 92vw); transition: transform 1.3s cubic-bezier(0.5, 0, 0.9, 0.6); }
 .bob { animation: bob 2.4s ease-in-out infinite; }
 .plane { width: 100%; height: auto; overflow: visible; animation: enter 0.9s ease-out; }
 .trail { fill: none; stroke: light-dark(#ffffff, #ffffff55); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 26 16; animation: streak 0.8s linear infinite; }
+.prop { transform-box: fill-box; transform-origin: center; animation: spin 0.12s linear infinite alternate; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: spin-wheel 0.6s linear infinite; }
 .status { position: absolute; bottom: 14vh; font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .status i { display: inline-block; width: 0.3rem; height: 0.3rem; margin-left: 0.35rem; border-radius: 50%; background: currentColor; animation: dot 1.2s infinite; }
 .status i:nth-child(3) { animation-delay: 0.2s; }
@@ -170,6 +172,8 @@ html { scrollbar-gutter: stable; }
 #takeoff.gone { display: none; }
 @keyframes bob { 50% { transform: translateY(-14px) rotate(-1.8deg); } }
 @keyframes enter { from { opacity: 0; transform: translateX(-30vw); } }
+@keyframes spin { from { transform: scaleY(1); } to { transform: scaleY(0.15); } }
+@keyframes spin-wheel { to { transform: rotate(360deg); } }
 @keyframes streak { to { stroke-dashoffset: 42; } }
 @keyframes dot { 50% { opacity: 0.2; } }
 @keyframes drift { from { transform: translateX(110vw); } to { transform: translateX(-30vw); } }

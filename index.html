@@ -18,26 +18,38 @@
     <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
     <div class="flight">
       <div class="bob">
-        <svg class="plane" viewBox="-90 -5 380 110" role="img">
-          <defs><clipPath id="hull"><path id="hull-shape" d="M24 34 L44 34 L214 34 C246 34 266 42 270 50 C266 58 246 64 214 64 L52 64 C36 64 26 52 24 34 Z"/></clipPath></defs>
+        <svg class="plane" viewBox="-90 -5 390 170" role="img">
+          <defs>
+            <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="0.55" stop-color="#ffb21f"/><stop offset="1" stop-color="#f07a12"/></linearGradient>
+            <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#c91f2d"/></linearGradient>
+            <radialGradient id="g-wheel" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#d9dde4"/><stop offset="1" stop-color="#6b727e"/></radialGradient>
+          </defs>
           <!-- contrail -->
-          <path class="trail" d="M10 44 H-90 M18 54 H-70" />
-          <!-- far tail plane and fin -->
-          <path d="M44 46 L6 60 L18 63 L62 54 Z" fill="#c9d6ea" stroke="#2b3a67" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M26 36 L6 4 Q5 1 9 1 L34 1 L72 34 Z" fill="#e5483f" stroke="#2b3a67" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- wing behind the engine -->
-          <path d="M138 54 L92 94 L126 94 L186 54 Z" fill="#c9d6ea" stroke="#2b3a67" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- fuselage -->
-          <path d="M24 34 L44 34 L214 34 C246 34 266 42 270 50 C266 58 246 64 214 64 L52 64 C36 64 26 52 24 34 Z" fill="#f7f9fc"/>
-          <g clip-path="url(#hull)"><rect x="0" y="49" width="300" height="5" fill="#e5483f"/><rect x="0" y="58" width="300" height="10" fill="#dfe8f5"/></g>
-          <path d="M24 34 L44 34 L214 34 C246 34 266 42 270 50 C266 58 246 64 214 64 L52 64 C36 64 26 52 24 34 Z" fill="none" stroke="#2b3a67" stroke-width="3.5" stroke-linejoin="round"/>
-          <rect x="76" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="90" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="104" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="118" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="132" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="146" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="160" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="174" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="188" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/><rect x="202" y="38" width="8" height="10" rx="4" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2"/>
-          <path d="M226 38 Q246 38 256 46 L226 46 Z" fill="#9fd8ff" stroke="#2b3a67" stroke-width="2.5" stroke-linejoin="round"/>
-          <text x="140" y="62" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="8" font-weight="700" fill="#2b3a67" letter-spacing="2.5">ANSH AHUJA</text>
-          <!-- engine -->
-          <rect x="128" y="66" width="46" height="18" rx="9" fill="#e9eff8" stroke="#2b3a67" stroke-width="3.5"/>
-          <ellipse cx="170" cy="75" rx="4" ry="7" fill="#2b3a67"/>
-          <path d="M138 75 H158" stroke="#e5483f" stroke-width="3" stroke-linecap="round"/>
+          <path class="trail" d="M10 70 H-90 M18 84 H-60" />
+          <!-- tail -->
+          <path d="M30 62 L8 14 Q6 7 14 8 L56 26 L66 58 Z" fill="url(#g-red)" stroke="#9c1823" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M34 74 L4 88 Q3 93 9 93 L56 82 Z" fill="url(#g-red)" stroke="#9c1823" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- wheels and struts -->
+          <path d="M104 112 L96 140 M190 116 L198 142" stroke="#c91f2d" stroke-width="7" stroke-linecap="round"/>
+          <g class="wheel"><circle cx="96" cy="146" r="15" fill="url(#g-wheel)" stroke="#4a505b" stroke-width="2.5"/><circle cx="96" cy="146" r="6" fill="#c91f2d"/></g>
+          <g class="wheel"><circle cx="198" cy="148" r="15" fill="url(#g-wheel)" stroke="#4a505b" stroke-width="2.5"/><circle cx="198" cy="148" r="6" fill="#c91f2d"/></g>
+          <!-- body -->
+          <path d="M16 62 C58 54 100 50 150 50 C216 50 262 62 266 86 C268 110 230 124 170 124 C110 124 58 106 16 70 Z" fill="url(#g-body)" stroke="#c4560f" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M60 62 C110 54 190 52 240 66" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+          <path d="M98 114 C130 120 190 120 226 108" fill="none" stroke="#c4560f" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+          <!-- open cockpit -->
+          <ellipse cx="152" cy="52" rx="34" ry="12" fill="#7a2e12" stroke="#c91f2d" stroke-width="4"/>
+          <ellipse cx="152" cy="55" rx="22" ry="6" fill="#b4561b"/>
+          <path d="M188 50 Q192 30 208 32" fill="none" stroke="#9fd8ff" stroke-width="5" stroke-linecap="round"/>
+          <text x="120" y="80" font-family="Cascadia Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#fff" letter-spacing="2.5" opacity="0.95">ANSH AHUJA</text>
+          <!-- big wing -->
+          <path d="M112 88 C158 86 208 98 218 150 C176 156 126 134 106 102 Z" fill="url(#g-red)" stroke="#9c1823" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M122 100 C150 100 180 108 196 128" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+          <path d="M165 121 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill="#ffd23f" stroke="#c4560f" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- nose and propeller -->
+          <ellipse cx="268" cy="88" rx="9" ry="14" fill="url(#g-red)" stroke="#9c1823" stroke-width="2.5"/>
+          <ellipse class="prop" cx="281" cy="88" rx="5" ry="34" fill="#4b5a78" stroke="#2f3b55" stroke-width="2.5"/>
+          <circle cx="281" cy="88" r="4.5" fill="#c91f2d"/>
         </svg>
       </div>
     </div>
