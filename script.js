@@ -5,48 +5,34 @@ const palette = $('#palette');
 const input = $('#palette-input');
 const list = $('#palette-list');
 
-/* ---------- Opening cover ---------- */
-const cover = $('#cover');
+/* ---------- Loading page ---------- */
+const takeoff = $('#takeoff');
 const page = $('main');
+const calmMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Lay the cover exactly over the passport (cut short if the passport is taller than the screen).
-function sizeCover() {
-  const box = $('.passport').getBoundingClientRect();
-  const style = $('.doors').style;
-  style.setProperty('--x', `${box.left}px`);
-  style.setProperty('--y', `${box.top}px`);
-  style.setProperty('--w', `${box.width}px`);
-  style.setProperty('--h', `${Math.min(box.height, innerHeight - box.top - 12)}px`);
-}
-
-function finishCover() {
-  removeEventListener('resize', sizeCover);
-  cover.classList.add('gone');
+function finishTakeoff() {
+  takeoff.classList.add('gone');
   page.inert = false;
 }
 
-function openCover() {
-  if (cover.classList.contains('open')) return;
-  cover.classList.add('open');
-  setTimeout(finishCover, calmMotion() ? 0 : 1500);
+function startTakeoff() {
+  if (takeoff.classList.contains('go')) return;
+  takeoff.classList.add('go');
+  setTimeout(finishTakeoff, 1300);
 }
 
-function calmMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
-
 if (calmMotion()) {
-  finishCover();
+  finishTakeoff();
 } else {
   page.inert = true;
-  sizeCover();
-  addEventListener('resize', sizeCover);
-  // Open when the page has really loaded and the loading bar has had time to fill.
+  // Take off when the page has really loaded, after the plane has had a couple of seconds in the sky.
   const loaded = new Promise((resolve) => {
     if (document.readyState === 'complete') resolve();
     else addEventListener('load', resolve, { once: true });
   });
-  Promise.all([loaded, new Promise((resolve) => setTimeout(resolve, 1500))]).then(openCover);
-  cover.addEventListener('click', openCover);
-  addEventListener('keydown', openCover, { once: true });
+  Promise.all([loaded, new Promise((resolve) => setTimeout(resolve, 2400))]).then(startTakeoff);
+  takeoff.addEventListener('click', startTakeoff);
+  addEventListener('keydown', startTakeoff, { once: true });
 }
 
 /* ---------- Actions ---------- */

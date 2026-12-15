@@ -140,39 +140,44 @@ main { position: relative; z-index: 1; }
   *, *::before { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Opening cover ---------- */
-/* The cover is exactly as big as the open passport (script.js sets --x --y --w --h). It is hinged
-   on the left edge and flips open like the cover of a book, so the pages appear where it was. */
+/* ---------- Loading page ---------- */
 html { scrollbar-gutter: stable; }
-#cover { display: none; }
-.js #cover {
-  position: fixed; inset: 0; z-index: 100; display: block; cursor: pointer;
-  background: var(--bg); transition: background-color 0.9s ease 0.25s;
+#takeoff { display: none; }
+.js #takeoff {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: linear-gradient(light-dark(#d9ecff, #0a1630), var(--bg) 85%);
+  transition: opacity 0.7s ease 0.5s;
 }
-.js:has(#cover:not(.gone)) body { overflow: hidden; }
-.doors { position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 100%); height: var(--h, 100%); perspective: 2200px; animation: cover-in 0.7s ease-out; }
-.door { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; transition: transform 1.5s cubic-bezier(0.55, 0, 0.2, 1), opacity 0.5s ease 1.2s; }
-.inside {
-  position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; border-radius: 18px;
-  background: var(--raised); border: 1px solid var(--line);
-}
-.face {
-  position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center;
-  color: #d9b76a; border-radius: 18px; background: linear-gradient(135deg, #16284d, #0b1428);
-  box-shadow: inset 0 0 0 9px #0b1428, inset 0 0 0 10px #d9b76a77, inset 0 0 0 16px #0b1428, inset 0 0 0 17px #d9b76a33;
-}
-.face::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 18px; border-radius: 18px 0 0 18px; background: linear-gradient(90deg, #00000080, transparent); }
-.cover-top, .cover-title { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.85rem; }
-.cover-title { font-size: 1.4rem; font-weight: 700; }
-.cover-name { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.7; }
-.emblem { width: clamp(5rem, 14vw, 9rem); fill: none; stroke: currentColor; stroke-width: 1.4; }
-.loader { position: absolute; bottom: 2.5rem; width: min(14rem, 40%); height: 2px; background: #d9b76a33; overflow: hidden; }
-.loader span { display: block; height: 100%; background: #d9b76a; transform-origin: left; transform: scaleX(0); animation: load 1.4s ease-in-out forwards; }
-#cover.open { background-color: transparent; pointer-events: none; }
-#cover.open .door { transform: rotateY(-180deg); opacity: 0; }
-#cover.gone { display: none; }
-@keyframes load { to { transform: scaleX(1); } }
-@keyframes cover-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.js:has(#takeoff:not(.gone)) body { overflow: hidden; }
+.flight { width: min(34rem, 92vw); transition: transform 1.3s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+.plane { width: 100%; height: auto; overflow: visible; animation: enter 0.9s ease-out; }
+.rope { fill: none; stroke: #2b3a67; stroke-width: 2.5; stroke-linecap: round; }
+.banner { transform-box: fill-box; transform-origin: right center; animation: flap 0.9s ease-in-out infinite alternate; }
+.prop { transform-box: fill-box; transform-origin: center; animation: spin 0.12s linear infinite alternate; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: spin-wheel 0.5s linear infinite; }
+.status { position: absolute; bottom: 14vh; font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.status i { display: inline-block; width: 0.3rem; height: 0.3rem; margin-left: 0.35rem; border-radius: 50%; background: currentColor; animation: dot 1.2s infinite; }
+.status i:nth-child(3) { animation-delay: 0.2s; }
+.status i:nth-child(4) { animation-delay: 0.4s; }
+.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffcc, #ffffff14); animation: drift linear infinite; }
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.cloud::before { width: 3.6rem; height: 3.6rem; left: 1.3rem; top: -1.6rem; }
+.cloud::after { width: 2.6rem; height: 2.6rem; left: 4.6rem; top: -1rem; }
+.c1 { top: 14%; animation-duration: 22s; animation-delay: -6s; }
+.c2 { top: 62%; scale: 0.8; animation-duration: 30s; animation-delay: -18s; }
+.c3 { top: 30%; scale: 0.6; animation-duration: 38s; animation-delay: -30s; }
+.c4 { top: 78%; scale: 1.1; animation-duration: 26s; animation-delay: -2s; }
+#takeoff.go { opacity: 0; pointer-events: none; }
+#takeoff.go .flight { transform: translate(90vw, -22vh) rotate(-14deg); }
+#takeoff.gone { display: none; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(-1.8deg); } }
+@keyframes enter { from { opacity: 0; transform: translateX(-30vw); } }
+@keyframes flap { from { transform: rotate(-3deg) skewY(-3deg); } to { transform: rotate(3deg) skewY(3deg); } }
+@keyframes spin { from { transform: scaleY(1); } to { transform: scaleY(0.18); } }
+@keyframes spin-wheel { to { transform: rotate(360deg); } }
+@keyframes dot { 50% { opacity: 0.2; } }
+@keyframes drift { from { transform: translateX(110vw); } to { transform: translateX(-30vw); } }
 
 /* ---------- Passport ---------- */
 ul { list-style: none; }
