@@ -275,9 +275,11 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
 
   document.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    const hit = event.target.closest?.('.stamp');
-    const inDetails = event.target.closest?.('#visa-details') && !event.target.closest('a, button');
-    if (!hit && !inDetails) return;
+    // Only empty background takes ink, never text: the open project's backdrop, or the page margins.
+    const t = event.target;
+    const inVisa = t.closest?.('#visa') && !t.closest('#visa-details, #visa-stamp, .visa-close');
+    const bare = !document.querySelector('#visa[open]') && [document.documentElement, document.body, document.querySelector('main')].includes(t);
+    if (!inVisa && !bare) return;
     const { clientX: x, clientY: y } = event;
     if (calmMotion()) { makePrint(x, y); return; }
     const drop = document.createElement('div');
