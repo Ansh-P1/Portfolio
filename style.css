@@ -324,7 +324,7 @@ li:nth-child(even) > .stamp { --tilt: 1.5deg; }
 #stamp-cursor { position: fixed; inset: auto; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; }
 .stamp-pointer { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.15s; will-change: transform; }
 .stamp-pointer.on { opacity: 1; }
-.stamp-pointer svg { position: absolute; left: -28px; top: -51px; overflow: visible; transform-origin: 28px 51px; transition: transform 0.12s ease-out; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.25)); }
+.stamp-pointer svg { position: absolute; left: -26px; top: -42px; overflow: visible; transform-origin: 26px 42px; transition: transform 0.12s ease-out; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.25)); }
 .stamp-pointer.hot svg { transform: translate(-1px, -5px) rotate(-6deg); }
 .stamp-pointer.press svg { transform: translateY(5px) scale(0.95); transition-duration: 0.06s; }
 html.stamp-cursor, html.stamp-cursor * { cursor: none !important; }
