@@ -322,8 +322,8 @@ li:nth-child(even) > .stamp { --tilt: 1.5deg; }
 
 /* ---------- Orange cursor + stamp drop (mouse only) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  html, html * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23f08a24' stroke='%237a3512' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
-  a, a *, button, button *, .stamp, .stamp *, [role="option"], summary { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23d9660f' stroke='%237a3512' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
+  html, html * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23e2724a' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
+  a, a *, button, button *, .stamp, .stamp *, [role="option"], summary { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M3 2 V21 L8 16.4 L11.6 24 L15 22.4 L11.4 15 H18.5 Z' fill='%23cf5a30' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
   input, textarea { cursor: text; }
 }
 #stamp-cursor { position: fixed; inset: auto; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; }
