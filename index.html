@@ -18,7 +18,7 @@
 
   <main>
     <header>
-      <h1>Ansh Ahuja</h1>
+      <span class="doc-label">Portfolio passport</span>
       <div class="header-actions">
         <a href="resume.pdf" data-command="Open resume">Resume</a>
         <button type="button" class="theme-button js-only" data-toggle-theme aria-label="Switch light or dark mode" title="Switch light or dark mode">
@@ -32,70 +32,153 @@
       </div>
     </header>
 
-    <section class="intro" aria-label="Introduction">
-      <p class="lead">Hi, I’m Ansh. I build AI that can argue, see and double-check.</p>
-      <p>I work mostly in Python, turning machine learning ideas into things people can actually use: agents that debate, models that read rooftops from satellite images, and tools that keep other AI honest.</p>
-    </section>
+    <div class="passport">
+      <section class="page identity" aria-label="About me">
+        <div class="photo">
+          <span>Your photo</span>
+          <img src="photo.jpg" alt="Ansh Ahuja" onerror="this.remove()">
+        </div>
+        <h1>Ansh Ahuja</h1>
+        <dl class="fields">
+          <div><dt>Type</dt><dd>Developer</dd></div>
+          <div><dt>Speciality</dt><dd>AI and ML</dd></div>
+        </dl>
+        <p class="bio">I build AI that can argue, see and double-check.</p>
 
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <h3>Agents and AI safety</h3>
-      <div class="columns">
-          <article class="card wide">
-            <h4><a href="https://github.com/Ansh-P1/bipartisan-bot" data-command="Bipartisan Bot">Bipartisan Bot</a></h4>
-            <p>Two AI agents debate Indian policy from the right and the left, then a moderator gives a fact-checked summary.</p>
-            <ul class="chips"><li>LangGraph</li><li>Claude</li><li>Tavily</li></ul>
-          </article>
-          <article class="card">
-            <h4><a href="https://github.com/Ansh-P1/truthguard-arbiter-x" data-command="TruthGuard">TruthGuard</a></h4>
-            <p>Question answering over documents that contradict each other. A rule engine, not the model, decides which one wins.</p>
-            <ul class="chips"><li>Python</li><li>Multi-agent</li><li>Streamlit</li></ul>
-          </article>
-          <article class="card">
-            <h4><a href="https://github.com/Ansh-P1/YUBI-AuditVox" data-command="voiceguard">voiceguard</a></h4>
-            <p>A safety audit for AI voice agents in banking that flags the exact turn where a call broke the rules.</p>
-            <ul class="chips"><li>Python</li><li>Docker</li></ul>
-          </article>
-      </div>
-
-      <h3>Vision and learning tools</h3>
-      <div class="columns">
-          <article class="card">
-            <h4><a href="https://github.com/Ansh-P1/Solar-Roofing" data-command="Solar Roofing">Solar Roofing</a></h4>
-            <p>Finds usable rooftop area in satellite imagery and estimates solar potential and return on investment.</p>
-            <ul class="chips"><li>PyTorch</li><li>YOLOv8</li><li>Streamlit</li></ul>
-          </article>
-          <article class="card">
-            <h4><a href="https://github.com/SARANGSSP/Dr.Doc" data-command="Dr.Doc">Dr.Doc</a></h4>
-            <p>Turns PDFs into study material, with highlighted key sentences and exam-style questions.</p>
-            <ul class="chips"><li>Flask</li><li>Gemini</li><li>PyMuPDF</li></ul>
-          </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="columns">
-        <div class="card skill">
+        <div id="skills">
+          <h2>Skills</h2>
           <h3>Languages</h3>
           <ul class="chips"><li>Python</li><li>C/C++</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
-        </div>
-        <div class="card skill">
           <h3>Libraries</h3>
-          <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>scikit-learn</li><li>PyTorch</li><li>LangGraph</li></ul>
-        </div>
-        <div class="card skill">
+          <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>scikit-learn</li><li>PyTorch</li><li>LangGraph</li><li>LangChain</li></ul>
           <h3>Cloud</h3>
-          <ul class="chips"><li>AWS</li><li>Cloud computing</li></ul>
+          <ul class="chips"><li>AWS</li></ul>
+          <h3>Focus</h3>
+          <ul class="chips"><li>Machine learning</li><li>Agentic AI</li><li>DSA</li></ul>
         </div>
-        <div class="card skill">
-          <h3>Focus areas</h3>
-          <ul class="chips"><li>Machine learning</li><li>Agentic AI</li><li>Data structures and algorithms</li></ul>
-        </div>
-      </div>
-    </section>
+
+        <p class="signature" aria-hidden="true">Ansh Ahuja</p>
+        <p class="mrz" aria-hidden="true">P&lt;PORTFOLIO&lt;AHUJA&lt;&lt;ANSH&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>AI&lt;ML&lt;DEVELOPER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+      </section>
+
+      <section class="page visas" id="projects">
+        <h2>Projects</h2>
+        <p class="hint">Pick a stamp to open it.</p>
+        <ul class="stamps">
+          <li>
+            <button type="button" class="stamp rect red">
+              <span class="stamp-top">Agents · entry</span>
+              <span class="stamp-name">Bipartisan Bot</span>
+              <span class="stamp-date">Jul 2026</span>
+              <span class="stamp-desc">Two agents debate policy</span>
+            </button>
+            <template>
+              <h2 id="visa-title">Bipartisan Bot</h2>
+              <p>Two AI agents debate Indian policy from the right and the left, then a moderator gives a fact-checked summary.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Fetches live news before the debate starts</li><li>Both sides open in parallel, then rebut each other</li><li>A moderator writes pros and cons, and a guardrail checks the output</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>LangGraph</li><li>Claude</li><li>Tavily</li><li>Streamlit</li></ul>
+              <a class="visit" href="https://github.com/Ansh-P1/bipartisan-bot">View the code ↗</a>
+            </template>
+          </li>
+          <li>
+            <button type="button" class="stamp round blue">
+              <span class="stamp-top">Reasoning · entry</span>
+              <span class="stamp-name">TruthGuard</span>
+              <span class="stamp-date">2026</span>
+              <span class="stamp-desc">Settles conflicting documents</span>
+            </button>
+            <template>
+              <h2 id="visa-title">TruthGuard</h2>
+              <p>Question answering over documents that contradict each other. A rule engine, not the model, decides which one wins.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Spots superseded policies and contradicting answers</li><li>Shows a Conflict Card with sources and the rules applied</li><li>Built for the Virtusa Jatayu challenge</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>Multi-agent</li><li>Streamlit</li><li>MCP</li></ul>
+              <a class="visit" href="https://github.com/Ansh-P1/truthguard-arbiter-x">View the code ↗</a>
+            </template>
+          </li>
+          <li>
+            <button type="button" class="stamp dashed green">
+              <span class="stamp-top">Safety · entry</span>
+              <span class="stamp-name">voiceguard</span>
+              <span class="stamp-date">2026</span>
+              <span class="stamp-desc">Audits AI voice calls</span>
+            </button>
+            <template>
+              <h2 id="visa-title">voiceguard</h2>
+              <p>A safety audit for AI voice agents in banking that flags the exact turn where a call broke the rules.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Marks each call as pass, violation or needs review</li><li>Rules first, then a classifier, with doubtful calls sent to a person</li><li>Runs in Docker with networking turned off</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>Docker</li><li>LangGraph</li></ul>
+              <a class="visit" href="https://github.com/Ansh-P1/YUBI-AuditVox">View the code ↗</a>
+            </template>
+          </li>
+          <li>
+            <button type="button" class="stamp round amber">
+              <span class="stamp-top">Vision · entry</span>
+              <span class="stamp-name">Solar Roofing</span>
+              <span class="stamp-date">Mar 2026</span>
+              <span class="stamp-desc">Roofs from satellite images</span>
+            </button>
+            <template>
+              <h2 id="visa-title">Solar Roofing</h2>
+              <p>Finds usable rooftop area in satellite imagery and estimates solar potential and return on investment.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Segments rooftops with U-Net, YOLOv8 and Mask R-CNN</li><li>Uses a custom Dice loss to handle class imbalance</li><li>Turns a map screenshot into solar and cost estimates</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>PyTorch</li><li>YOLOv8</li><li>Streamlit</li></ul>
+              <a class="visit" href="https://github.com/Ansh-P1/Solar-Roofing">View the code ↗</a>
+            </template>
+          </li>
+          <li>
+            <button type="button" class="stamp dashed violet">
+              <span class="stamp-top">Audio · entry</span>
+              <span class="stamp-name">AuraTune</span>
+              <span class="stamp-date">Aug 2026</span>
+              <span class="stamp-desc">Sound tuned to the listener</span>
+            </button>
+            <template>
+              <h2 id="visa-title">AuraTune</h2>
+              <p>An audio personalization engine that adapts volume, bass and EQ to the content, the surroundings and the listener.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Separates audio stems and listens to background noise</li><li>Three agents decide each EQ change and explain it</li><li>Learns a hearing profile from A/B listening tests</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>PyTorch</li><li>Demucs</li><li>LangGraph</li><li>MongoDB</li></ul>
+              <p class="soon">Code link coming soon</p>
+            </template>
+          </li>
+          <li>
+            <button type="button" class="stamp rect teal">
+              <span class="stamp-top">Learning · entry</span>
+              <span class="stamp-name">Dr.Doc</span>
+              <span class="stamp-date">Jul 2025</span>
+              <span class="stamp-desc">PDFs into study notes</span>
+            </button>
+            <template>
+              <h2 id="visa-title">Dr.Doc</h2>
+              <p>Turns PDFs into study material, with highlighted key sentences and exam-style questions.</p>
+              <h3>What it does</h3>
+              <ul class="points"><li>Highlights important sentences in your own colors</li><li>Writes multiple-choice, short and long questions</li><li>Flask backend with PyMuPDF for reading PDFs</li></ul>
+              <h3>Built with</h3>
+              <ul class="chips"><li>Python</li><li>Flask</li><li>Gemini</li><li>PyMuPDF</li></ul>
+              <a class="visit" href="https://github.com/SARANGSSP/Dr.Doc">View the code ↗</a>
+            </template>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
+
+  <dialog id="visa" aria-labelledby="visa-title">
+    <button type="button" class="visa-close" autofocus>Close ✕</button>
+    <div class="visa-page">
+      <div id="visa-stamp" aria-hidden="true"></div>
+      <div id="visa-details"></div>
+    </div>
+  </dialog>
 
   <dialog id="palette" aria-label="Command menu">
     <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">

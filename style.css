@@ -25,9 +25,9 @@ body {
 }
 
 main {
-  max-width: 58rem;
+  max-width: 66rem;
   margin: 0 auto;
-  padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 4rem;
+  padding: 2rem 1.25rem 4rem;
 }
 
 header {
@@ -35,21 +35,8 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
-h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  background: linear-gradient(100deg, var(--text) 35%, var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
-h3 { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
-h4 { font-size: 1.15rem; letter-spacing: -0.01em; }
-section { margin-bottom: 4rem; scroll-margin-top: 2rem; }
 
 a {
   color: inherit;
@@ -83,43 +70,6 @@ kbd {
 
 ul { list-style: none; }
 
-.intro { max-width: 40rem; animation: rise 0.5s ease-out; }
-.intro .lead { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
-.intro p:last-child { color: var(--muted); font-size: 1.05rem; }
-
-.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-#skills .columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 50rem) { #skills .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 36rem) {
-  .columns, #skills .columns { grid-template-columns: minmax(0, 1fr); }
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background-color: color-mix(in srgb, var(--raised) 65%, transparent);
-  transition: translate 0.2s, border-color 0.2s;
-}
-.card.wide { grid-column: 1 / -1; }
-.card p { color: var(--muted); font-size: 0.95rem; }
-.card h4 a { text-decoration: none; }
-/* The link covers its whole card, so any click on the card opens the project. */
-.card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-article.card:hover { translate: 0 -3px; border-color: var(--accent); }
-article.card h4::after { content: "↗"; position: absolute; top: 1.2rem; right: 1.2rem; color: var(--muted); }
-article.card:hover h4::after { color: var(--accent); }
-article.card h4 { padding-right: 1.5rem; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
-.chips li { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.65rem; }
-.skill .chips { margin-top: 0; }
-section:last-child, section:last-child .columns, #projects .columns:last-child { margin-bottom: 0; }
-
 /* Theme button: shows the sun in dark mode and the moon in light mode */
 .header-actions { display: flex; align-items: center; gap: 0.75rem; }
 .theme-button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--muted); border-radius: 50%; }
@@ -144,12 +94,9 @@ main { position: relative; z-index: 1; }
   background: radial-gradient(520px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%);
 }
 #glow.on { opacity: 1; }
-@media (hover: hover) {
-  .card { background-image: radial-gradient(260px circle at var(--row-x, -999px) var(--row-y, -999px), var(--glow-row), transparent 70%); }
-}
 
 /* Command palette */
-dialog {
+#palette {
   width: min(32rem, calc(100vw - 2rem));
   margin: 14vh auto auto;
   padding: 0;
@@ -160,8 +107,8 @@ dialog {
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
   overflow: hidden;
 }
-dialog[open] { animation: rise 0.16s ease-out; }
-dialog::backdrop { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(3px); }
+#palette[open] { animation: rise 0.16s ease-out; }
+#palette::backdrop { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(3px); }
 
 #palette-input {
   width: 100%;
@@ -192,3 +139,83 @@ dialog::backdrop { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(3px); }
   html { scroll-behavior: auto; }
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Passport ---------- */
+ul { list-style: none; }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; scroll-margin-top: 1rem; }
+h3 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.4rem; }
+.doc-label, .fields dt, .mrz, .stamp { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+.doc-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+
+.passport { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+.page {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--raised) 68%, transparent);
+  /* faint security-paper rings */
+  background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 17px, color-mix(in srgb, var(--line) 45%, transparent) 17px 18px);
+  scroll-margin-top: 1rem;
+}
+.identity { border-radius: 18px 0 0 18px; box-shadow: inset -18px 0 24px -18px rgb(0 0 0 / 0.35); }
+.visas { border-radius: 0 18px 18px 0; border-left: 2px dashed var(--line); }
+
+.photo { position: relative; width: 10rem; aspect-ratio: 4 / 5; display: grid; place-items: center; margin-bottom: 1rem;
+  border: 2px dashed var(--muted); border-radius: 8px; overflow: hidden; color: var(--muted); font-size: 0.8rem; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fields { display: flex; gap: 1.5rem; margin: 0.75rem 0; }
+.fields dt { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.fields dd { font-weight: 600; }
+.bio { color: var(--muted); margin-bottom: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips li { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; background: var(--bg); }
+.signature { font: italic 1.6rem "Segoe Script", "Brush Script MT", cursive; margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
+.mrz { font-size: 0.68rem; color: var(--muted); margin-top: 0.75rem; overflow: hidden; white-space: nowrap; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0.25rem 0 1.5rem; }
+
+/* ---------- Stamps ---------- */
+.stamps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; align-items: center; justify-items: center; }
+.stamp, #visa-stamp {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+  width: 15rem; max-width: 100%; min-height: 10rem; padding: 1rem 1.1rem;
+  text-align: center; text-transform: uppercase; line-height: 1.35;
+  color: var(--ink); border: 3px double var(--ink); border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  rotate: var(--tilt, -3deg);
+}
+.stamp { font: inherit; font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; line-height: 1.35; transition: rotate 0.25s, scale 0.25s, box-shadow 0.25s; }
+.stamp:hover, .stamp:focus-visible { rotate: 0deg; scale: 1.05; box-shadow: 0 0 28px color-mix(in srgb, var(--ink) 35%, transparent); }
+.stamp.round, #visa-stamp.round { width: 14rem; min-height: 14rem; aspect-ratio: 1; border-radius: 50%; }
+.stamp.dashed, #visa-stamp.dashed { border: 2px dashed var(--ink); border-radius: 45% / 22%; }
+.stamp-top, .stamp-date { font-size: 0.65rem; letter-spacing: 0.18em; }
+.stamp-name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.05em; border-block: 1px solid currentColor; padding: 0.15rem 0.5rem; }
+.stamp-desc { font-size: 0.68rem; text-transform: none; max-width: 11rem; }
+li:nth-child(even) > .stamp { --tilt: 3deg; }
+.red    { --ink: light-dark(#a8322d, #ff8f88); }
+.blue   { --ink: light-dark(#1f4e9c, #8ab8ff); }
+.green  { --ink: light-dark(#2d6a45, #7fd6a2); }
+.amber  { --ink: light-dark(#8a5a0a, #f5c365); }
+.violet { --ink: light-dark(#6a3d9a, #c4a1ff); }
+.teal   { --ink: light-dark(#0f6b73, #6fd6de); }
+
+/* ---------- Opened stamp ---------- */
+#visa { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0;
+  background: var(--bg); color: var(--text); overflow-x: hidden; overflow-y: auto; }
+#visa::backdrop { background: transparent; }
+.visa-page { display: grid; grid-template-columns: 15rem minmax(0, 34rem); gap: 3rem; align-items: start; padding: 2.5rem; }
+#visa-stamp { --tilt: -4deg; position: relative; z-index: 2; }
+#visa-details { padding-top: 0.5rem; }
+#visa-details h2 { font-size: 2.4rem; letter-spacing: -0.02em; text-transform: none; margin-bottom: 0.75rem; }
+#visa-details h3 { margin-top: 1.75rem; }
+.points li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.visit, .soon { display: inline-block; margin-top: 2rem; }
+.soon { color: var(--muted); }
+.visa-close { position: absolute; top: 1rem; right: 1.25rem; z-index: 3; color: var(--muted); }
+
+@media (max-width: 52rem) {
+  .passport { grid-template-columns: minmax(0, 1fr); }
+  .identity { border-radius: 18px 18px 0 0; }
+  .visas { border-radius: 0 0 18px 18px; border-left: 1px solid var(--line); border-top: 2px dashed var(--line); }
+  .visa-page { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 3.5rem 1.5rem 2rem; justify-items: start; }
+}
+@media (max-width: 36rem) { .stamps { grid-template-columns: minmax(0, 1fr); } }

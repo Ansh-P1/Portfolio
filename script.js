@@ -27,18 +27,72 @@ document.addEventListener('pointermove', (event) => {
 });
 root.addEventListener('pointerleave', () => glow.classList.remove('on'));
 
-document.querySelectorAll('.card').forEach((row) => {
-  row.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const box = row.getBoundingClientRect();
-    row.style.setProperty('--row-x', `${event.clientX - box.left}px`);
-    row.style.setProperty('--row-y', `${event.clientY - box.top}px`);
-  });
-  row.addEventListener('pointerleave', () => {
-    row.style.removeProperty('--row-x');
-    row.style.removeProperty('--row-y');
-  });
+/* ---------- Opening a stamp ---------- */
+const visa = $('#visa');
+const visaStamp = $('#visa-stamp');
+const visaDetails = $('#visa-details');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let source = null;
+let closing = false;
+
+// The transform that makes the opened stamp sit exactly over a given point and width.
+function placeAt(x, y, scale) {
+  const box = visaStamp.getBoundingClientRect();
+  return `translate(${x - (box.left + box.width / 2)}px, ${y - (box.top + box.height / 2)}px) scale(${scale})`;
+}
+
+function overSource() {
+  const box = source.getBoundingClientRect();
+  return placeAt(box.left + box.width / 2, box.top + box.height / 2, source.offsetWidth / visaStamp.offsetWidth);
+}
+
+function openVisa(stamp) {
+  if (visa.open) return;
+  source = stamp;
+  closing = false;
+  visaStamp.className = stamp.className.replace('stamp ', '');
+  visaStamp.innerHTML = stamp.innerHTML;
+  visaDetails.replaceChildren(stamp.nextElementSibling.content.cloneNode(true));
+  visa.showModal();
+  visa.scrollTop = 0;
+  if (calm.matches) return;
+
+  const start = overSource();
+  const zoom = Math.min(1.9, (innerWidth * 0.85) / visaStamp.offsetWidth, (innerHeight * 0.7) / visaStamp.offsetHeight);
+  const middle = placeAt(innerWidth / 2, innerHeight / 2, zoom);
+  source.style.visibility = 'hidden';
+
+  // zoom to the centre, hold so the heading can be read, then settle top-left
+  visaStamp.animate(
+    [{ transform: start }, { transform: middle, offset: 0.4 }, { transform: middle, offset: 0.65 }, { transform: 'none' }],
+    { duration: 1300, easing: 'ease-in-out' },
+  );
+  const background = getComputedStyle(visa).backgroundColor;
+  visa.animate([{ backgroundColor: 'transparent' }, { backgroundColor: background }], { duration: 450 });
+  visaDetails.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+    { duration: 400, delay: 1100, fill: 'backwards' });
+}
+
+async function closeVisa() {
+  if (!visa.open || closing) return;
+  closing = true;
+  if (!calm.matches) {
+    visa.scrollTop = 0;
+    visaDetails.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+    const back = visaStamp.animate([{ transform: 'none' }, { transform: overSource() }],
+      { duration: 450, easing: 'ease-in-out', fill: 'forwards' });
+    await back.finished.catch(() => {});
+  }
+  visa.close();
+}
+
+visa.addEventListener('close', () => {
+  visa.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+  if (source) source.style.visibility = '';
 });
+visa.addEventListener('cancel', (event) => { event.preventDefault(); closeVisa(); });
+$('.visa-close').addEventListener('click', closeVisa);
+document.querySelectorAll('.stamp').forEach((stamp) => stamp.addEventListener('click', () => openVisa(stamp)));
 
 const jumpTo = (id) => () => document.getElementById(id).scrollIntoView();
 
@@ -46,7 +100,7 @@ const jumpTo = (id) => () => document.getElementById(id).scrollIntoView();
    Links with a data-command attribute in index.html show up here on their own. */
 const linkCommands = [...document.querySelectorAll('a[data-command]')].map((link) => ({
   label: link.dataset.command,
-  group: link.closest('#projects') ? 'Project' : 'Link',
+  group: 'Link',
   run: () => link.click(),
 }));
 
@@ -55,6 +109,11 @@ const commands = [
   { label: 'Go to projects', group: 'Jump', run: jumpTo('projects') },
   { label: 'Go to skills', group: 'Jump', run: jumpTo('skills') },
   ...linkCommands,
+  ...[...document.querySelectorAll('.stamp')].map((stamp) => ({
+    label: stamp.querySelector('.stamp-name').textContent,
+    group: 'Project',
+    run: () => openVisa(stamp),
+  })),
 ];
 
 /* ---------- Palette ---------- */
@@ -138,7 +197,7 @@ palette.addEventListener('click', (event) => {
 document.addEventListener('keydown', (event) => {
   const shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
   const slash = event.key === '/' && !palette.open;
-  if (!shortcut && !slash) return;
+  if ((!shortcut && !slash) || visa.open) return;
   event.preventDefault();
   if (palette.open) palette.close();
   else openPalette();
