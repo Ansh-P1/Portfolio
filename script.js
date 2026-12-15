@@ -299,25 +299,28 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     fall.onfinish = () => drop.remove();
   });
 
-  // Clicking a project stamp: the stamp tool comes down on it and leaves today's date, then the project opens.
-  let busy = false;
+  // Clicking a project stamp: the stamp tool comes down on it while the project opens at the same time.
+  // The print rides on the stamp as it flies to the top-left corner; the tool lifts away.
+  const visaStamp = $('#visa-stamp');
+  const printOnStamp = () => {
+    if (!$('#visa').open) return;
+    const print = makePrint(0, 0);
+    print.classList.add('keep');
+    print.style.left = 'calc(50% - 3.75rem)';
+    print.style.top = 'calc(50% - 3.75rem)';
+    visaStamp.append(print);
+  };
+  $('#visa').addEventListener('close', () => visaStamp.querySelectorAll('.print, .stamp-drop').forEach((el) => el.remove()));
   window.stampThenOpen = (stamp, open) => {
-    if (busy) return;
-    busy = true;
-    const box = stamp.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    if (calmMotion()) {
-      makePrint(x, y);
-      setTimeout(() => { holder.querySelectorAll('.print').forEach((el) => el.remove()); busy = false; open(); }, 500);
-      return;
-    }
+    open();
+    if (calmMotion()) { setTimeout(printOnStamp, 200); return; }
     const drop = document.createElement('div');
     drop.className = 'stamp-drop';
-    drop.style.left = `${x}px`;
-    drop.style.top = `${y}px`;
+    drop.style.left = '50%';
+    drop.style.top = '50%';
+    drop.style.zIndex = '2';
     drop.append(art.cloneNode(true));
-    holder.append(drop);
+    visaStamp.append(drop); // rides on the stamp as it flies to the corner
     const fall = drop.animate([
       { transform: 'translateY(-90px) rotate(-8deg)', opacity: 0 },
       { transform: 'translateY(-14px)', opacity: 1, offset: 0.3 },
@@ -325,12 +328,7 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
       { transform: 'translateY(0) scale(0.96)', opacity: 1, offset: 0.6 },
       { transform: 'translateY(-70px) rotate(6deg)', opacity: 0 }
     ], { duration: 1000, easing: 'ease-out' });
-    setTimeout(() => makePrint(x, y), 380);
-    setTimeout(() => {
-      holder.querySelectorAll('.print').forEach((el) => el.remove());
-      busy = false;
-      open();
-    }, 1150);
+    setTimeout(printOnStamp, 380);
     fall.onfinish = () => drop.remove();
   };
 })();

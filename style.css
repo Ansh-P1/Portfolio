@@ -335,3 +335,5 @@ li:nth-child(even) > .stamp { --tilt: 1.5deg; }
 @keyframes print { 0% { opacity: 0; scale: 1.25; } 12% { opacity: 0.9; scale: 1; } 70% { opacity: 0.8; } 100% { opacity: 0; } }
 .print.keep { animation: print-keep 0.5s ease-out forwards; }
 @keyframes print-keep { 0% { opacity: 0; scale: 1.25; } 100% { opacity: 0.85; scale: 1; } }
+#visa-stamp { position: relative; }
+#visa-stamp .print.keep { z-index: 1; }
