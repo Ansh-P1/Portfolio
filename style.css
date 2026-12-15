@@ -208,6 +208,10 @@ li:nth-child(even) > .stamp { --tilt: 3deg; }
 #visa-details h2 { font-size: 2.4rem; letter-spacing: -0.02em; text-transform: none; margin-bottom: 0.75rem; }
 #visa-details h3 { margin-top: 1.75rem; }
 .points li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.summary { font-size: 1.1rem; }
+.insight { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.used li { padding: 0.3rem 0; color: var(--muted); }
+.used strong { display: inline-block; margin-right: 0.4rem; color: var(--text); }
 .visit, .soon { display: inline-block; margin-top: 2rem; }
 .soon { color: var(--muted); }
 .visa-close { position: absolute; top: 1rem; right: 1.25rem; z-index: 3; color: var(--muted); }

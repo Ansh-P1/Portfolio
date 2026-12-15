@@ -74,11 +74,13 @@
             </button>
             <template>
               <h2 id="visa-title">Bipartisan Bot</h2>
-              <p>Two AI agents debate Indian policy from the right and the left, then a moderator gives a fact-checked summary.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Fetches live news before the debate starts</li><li>Both sides open in parallel, then rebut each other</li><li>A moderator writes pros and cons, and a guardrail checks the output</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>LangGraph</li><li>Claude</li><li>Tavily</li><li>Streamlit</li></ul>
+              <p class="summary">Policy debates online are usually one-sided. This app takes a current Indian policy topic, lets two AI agents argue it from the right and the left, and hands the reader a fact-checked list of pros and cons.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>A research step pulls live news, so both sides argue from the same facts</li><li>Both agents write openings in parallel, then answer each other</li><li>A moderator returns a structured summary, tagging who raised each point</li><li>A separate guardrail step checks for fabricated quotes and dehumanizing language</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">Giving both agents identical evidence means they disagree about interpretation and values, not about facts.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Agent orchestration</strong> a branching LangGraph flow with shared state</li><li><strong>Grounding</strong> Tavily news search, with DuckDuckGo as a fallback</li><li><strong>Reliable output</strong> Pydantic schemas in place of hand-parsed text</li><li><strong>Interface and tests</strong> Streamlit app; tests that run without API keys</li></ul>
               <a class="visit" href="https://github.com/Ansh-P1/bipartisan-bot">View the code ↗</a>
             </template>
           </li>
@@ -91,11 +93,13 @@
             </button>
             <template>
               <h2 id="visa-title">TruthGuard</h2>
-              <p>Question answering over documents that contradict each other. A rule engine, not the model, decides which one wins.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Spots superseded policies and contradicting answers</li><li>Shows a Conflict Card with sources and the rules applied</li><li>Built for the Virtusa Jatayu challenge</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>Multi-agent</li><li>Streamlit</li><li>MCP</li></ul>
+              <p class="summary">Company documents often disagree: an old FAQ says one thing, a newer policy says another. TruthGuard answers questions over such a collection and shows the conflict instead of silently picking a side.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>Extracts claims from documents and links which ones replace or contradict others</li><li>A critic agent challenges each draft answer and can send it back for a redraft</li><li>A plain Python rule engine decides the winner, in a fixed order of precedence</li><li>Every answer comes with a Conflict Card showing sources and the rules applied</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">The language model reads and drafts, but it never judges. Keeping the verdict in ordinary code makes each decision repeatable and explainable.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Multi-agent design</strong> router, retriever, synthesizer and critic</li><li><strong>Retrieval</strong> similarity and keyword search combined</li><li><strong>Data modelling</strong> DuckDB ledger that can replay what was known on a past date</li><li><strong>Security and testing</strong> prompt-injection screening; 100+ offline tests</li></ul>
               <a class="visit" href="https://github.com/Ansh-P1/truthguard-arbiter-x">View the code ↗</a>
             </template>
           </li>
@@ -108,11 +112,13 @@
             </button>
             <template>
               <h2 id="visa-title">voiceguard</h2>
-              <p>A safety audit for AI voice agents in banking that flags the exact turn where a call broke the rules.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Marks each call as pass, violation or needs review</li><li>Rules first, then a classifier, with doubtful calls sent to a person</li><li>Runs in Docker with networking turned off</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>Docker</li><li>LangGraph</li></ul>
+              <p class="summary">Banks use AI voice agents to call customers, and one wrong sentence can break a rule or expose private data. voiceguard audits call transcripts and marks each as pass, violation or needs review, pointing to the exact turn.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>Rules catch checkable problems, such as private numbers read back aloud</li><li>A fast classifier detects six types of subtler violations</li><li>Unfamiliar wording and failures are sent to a person, never passed automatically</li><li>Runs with one command in Docker, with networking turned off</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">On synthetic test data the classifier alone detected little once the wording changed. Sending unfamiliar cases to people kept violating calls from being passed automatically.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Machine learning</strong> calibrated logistic regression with novelty detection</li><li><strong>Responsible AI</strong> honest out-of-distribution evaluation and abstention</li><li><strong>Privacy</strong> checksum-based detection and masking of personal data</li><li><strong>Engineering</strong> Docker, streaming input, recorded design decisions</li></ul>
               <a class="visit" href="https://github.com/Ansh-P1/YUBI-AuditVox">View the code ↗</a>
             </template>
           </li>
@@ -125,11 +131,13 @@
             </button>
             <template>
               <h2 id="visa-title">Solar Roofing</h2>
-              <p>Finds usable rooftop area in satellite imagery and estimates solar potential and return on investment.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Segments rooftops with U-Net, YOLOv8 and Mask R-CNN</li><li>Uses a custom Dice loss to handle class imbalance</li><li>Turns a map screenshot into solar and cost estimates</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>PyTorch</li><li>YOLOv8</li><li>Streamlit</li></ul>
+              <p class="summary">Before installing solar panels, people need to know how much roof they can use and whether it will pay off. This project estimates both from a satellite view, starting with a simple Google Maps screenshot.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>Finds rooftop areas in the image with segmentation models</li><li>Compares U-Net, YOLOv8 and Mask R-CNN approaches</li><li>Trains for 100 epochs on a large Kaggle dataset</li><li>Turns the measured area into solar potential and return on investment</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">Roofs fill only a small part of many images, which biases a model towards background. A custom Dice loss was used to counter that imbalance.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Computer vision</strong> semantic and instance segmentation</li><li><strong>Deep learning</strong> PyTorch training with a custom loss function</li><li><strong>Data handling</strong> large-scale satellite imagery</li><li><strong>Product thinking</strong> a Streamlit app that turns pixels into a money decision</li></ul>
               <a class="visit" href="https://github.com/Ansh-P1/Solar-Roofing">View the code ↗</a>
             </template>
           </li>
@@ -142,11 +150,13 @@
             </button>
             <template>
               <h2 id="visa-title">AuraTune</h2>
-              <p>An audio personalization engine that adapts volume, bass and EQ to the content, the surroundings and the listener.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Separates audio stems and listens to background noise</li><li>Three agents decide each EQ change and explain it</li><li>Learns a hearing profile from A/B listening tests</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>PyTorch</li><li>Demucs</li><li>LangGraph</li><li>MongoDB</li></ul>
+              <p class="summary">The same audio sounds different on a quiet night and on a noisy street, and every listener hears differently. AuraTune adapts volume, bass and EQ to the content, the surroundings and the person.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>Separates the audio into stems with Demucs</li><li>Listens to background noise through the microphone in real time</li><li>Three agents handle the listener profile, the EQ decision and the explanation</li><li>Builds a hearing profile from A/B listening tests and plain-language requests</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">Automatic sound changes are easier to trust when the listener can see why, so every EQ change is explained.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Audio ML</strong> Demucs stem separation and noise analysis</li><li><strong>Agentic AI</strong> a three-agent LangGraph pipeline</li><li><strong>Databases</strong> per-user profiles stored in MongoDB</li><li><strong>Interface</strong> Streamlit app with a live EQ view</li></ul>
               <p class="soon">Code link coming soon</p>
             </template>
           </li>
@@ -159,11 +169,13 @@
             </button>
             <template>
               <h2 id="visa-title">Dr.Doc</h2>
-              <p>Turns PDFs into study material, with highlighted key sentences and exam-style questions.</p>
-              <h3>What it does</h3>
-              <ul class="points"><li>Highlights important sentences in your own colors</li><li>Writes multiple-choice, short and long questions</li><li>Flask backend with PyMuPDF for reading PDFs</li></ul>
-              <h3>Built with</h3>
-              <ul class="chips"><li>Python</li><li>Flask</li><li>Gemini</li><li>PyMuPDF</li></ul>
+              <p class="summary">Revising from a long PDF takes time. Dr.Doc turns the document into study material: it highlights what matters and writes practice questions from the text.</p>
+              <h3>How it works</h3>
+              <ul class="points"><li>Reads and processes uploaded PDFs with PyMuPDF</li><li>Uses Gemini to pick out important sentences</li><li>Highlights them sentence by sentence in colors the user chooses</li><li>Generates multiple-choice, short-answer and long-answer questions</li></ul>
+              <h3>Key insight</h3>
+              <p class="insight">Highlighting inside the original PDF keeps each key point in its context, instead of pulling it into a separate summary.</p>
+              <h3>Skills used</h3>
+              <ul class="used"><li><strong>Generative AI</strong> Gemini for summarising and question writing</li><li><strong>Backend</strong> Python and Flask</li><li><strong>Document processing</strong> PyMuPDF text extraction and highlighting</li><li><strong>Frontend</strong> HTML, CSS and JavaScript interface</li></ul>
               <a class="visit" href="https://github.com/SARANGSSP/Dr.Doc">View the code ↗</a>
             </template>
           </li>
