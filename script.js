@@ -237,3 +237,56 @@ document.addEventListener('keydown', (event) => {
 if (/Mac|iPhone|iPad/.test(navigator.platform)) {
   document.querySelector('.hint-desktop kbd').textContent = '⌘';
 }
+
+/* ---------- Rubber-stamp cursor ---------- */
+(() => {
+  const holder = $('#stamp-cursor');
+  if (!holder || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const pointer = holder.querySelector('.stamp-pointer');
+  const html = document.documentElement;
+  const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+  let shown = false;
+
+  // The holder lives in the top layer so it stays above the opened project and the menu.
+  const raise = () => {
+    if (typeof holder.showPopover !== 'function') return;
+    if (holder.matches(':popover-open')) holder.hidePopover();
+    holder.showPopover();
+  };
+  raise();
+  html.classList.add('stamp-cursor');
+  for (const dialog of document.querySelectorAll('dialog')) {
+    new MutationObserver(raise).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  }
+
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointer.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    pointer.classList.toggle('hot', !!event.target.closest?.('a, button, .stamp, [role="option"], input'));
+    if (!shown) { shown = true; pointer.classList.add('on'); }
+  });
+  document.documentElement.addEventListener('pointerleave', () => { shown = false; pointer.classList.remove('on'); });
+
+  const ring = (r, w) => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointer.classList.add('press');
+    if (calmMotion()) return;
+    const print = document.createElement('div');
+    print.className = 'print';
+    print.style.left = `${event.clientX - 60}px`;
+    print.style.top = `${event.clientY - 60}px`;
+    print.style.rotate = `${Math.round(Math.random() * 24 - 12)}deg`;
+    print.innerHTML = `<svg viewBox="0 0 120 120" font-family="Cascadia Mono, Consolas, monospace" text-anchor="middle" fill="currentColor">
+      ${ring(56, 3.5)}${ring(47, 1.5)}
+      <text x="60" y="38" font-size="8" letter-spacing="2.5">PORTFOLIO</text>
+      <text x="60" y="66" font-size="17" font-weight="700" letter-spacing="1.5">VISITED</text>
+      <text x="60" y="86" font-size="8.5" letter-spacing="1">${today}</text></svg>`;
+    print.addEventListener('animationend', () => print.remove());
+    holder.append(print);
+    while (holder.querySelectorAll('.print').length > 10) holder.querySelector('.print').remove();
+  });
+  const release = () => pointer.classList.remove('press');
+  document.addEventListener('pointerup', release);
+  document.addEventListener('pointercancel', release);
+})();
