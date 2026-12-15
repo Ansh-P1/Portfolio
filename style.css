@@ -1,16 +1,16 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#e6f3fd, #17123d);
+  --bg: light-dark(#dcecf4, #2a0509);
   /* Day: a pale sky warming to cream near the horizon. Night: deep navy rising to indigo. */
-  --sky: linear-gradient(light-dark(#bde1ff, #0b0830), light-dark(#e6f4ff, #19144f) 60%, light-dark(#fff3da, #2b2268));
-  --raised: light-dark(#ffffff, #241e5a);
-  --text: light-dark(#23211d, #efeaff);
-  --muted: light-dark(#6d695f, #b0a9dc);
-  --line: light-dark(#e4e0d6, #3d3580);
-  --accent: light-dark(#b4481f, #c0b2ff);
+  --sky: linear-gradient(light-dark(#b1ddf1, #1d0308), light-dark(#d9ebf4, #2d060d) 58%, light-dark(#f5d6c2, #3b0912));
+  --raised: light-dark(#fffaf7, #3d0a14);
+  --text: light-dark(#2a0f14, #f7ebe6);
+  --muted: light-dark(#6b4c52, #d1aca8);
+  --line: light-dark(#c9d3da, #7a2d38);
+  --accent: light-dark(#016fb9, #f1bf98);
   /* Cursor glow. The last two hex digits are the strength. */
-  --glow: light-dark(#f08a3c38, #a07bff33);
-  --glow-row: light-dark(#f08a3c1f, #a07bff22);
+  --glow: light-dark(#f1bf9866, #f1bf9833);
+  --glow-row: light-dark(#f1bf9840, #f1bf9824);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -149,7 +149,7 @@ html { scrollbar-gutter: stable; }
 #takeoff { display: none; }
 .js #takeoff {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
-  background: linear-gradient(light-dark(#5fb8ff, #0b0830), light-dark(#cfeaff, #19144f) 62%, light-dark(#fff1cf, #2b2268));
+  background: linear-gradient(light-dark(#8cc9e8, #1d0308), light-dark(#b1ddf1, #2d060d) 62%, light-dark(#f1c9a8, #3b0912));
   transition: opacity 0.7s ease 0.5s;
 }
 .js:has(#takeoff:not(.gone)) body { overflow: hidden; }
@@ -161,10 +161,10 @@ html { scrollbar-gutter: stable; }
 /* Day: a warm sun. Night: a crescent moon and twinkling stars. */
 .sun, .moon { position: absolute; top: 11%; right: 13%; width: 5.5rem; aspect-ratio: 1; border-radius: 50%; }
 .sun { background: radial-gradient(circle at 35% 35%, light-dark(#fff6b0, transparent), light-dark(#ffcf3d, transparent)); box-shadow: 0 0 0 1.1rem light-dark(#ffe58a40, transparent), 0 0 5rem 1rem light-dark(#fff0a8b0, transparent); }
-.moon { width: 4.5rem; box-shadow: inset -1.3rem 0.3rem 0 0 light-dark(transparent, #f4f1dc); filter: drop-shadow(0 0 1.2rem light-dark(transparent, #f4f1dc99)); }
+.moon { width: 4.5rem; box-shadow: none; }
 .stars {
   position: absolute; inset: 0 0 40%;
-  --s: light-dark(transparent, #ffffff);
+  --s: transparent;
   background:
     radial-gradient(circle 1.5px at 12% 20%, var(--s) 98%, transparent), radial-gradient(circle 1px at 27% 55%, var(--s) 98%, transparent),
     radial-gradient(circle 2px at 41% 14%, var(--s) 98%, transparent), radial-gradient(circle 1px at 55% 48%, var(--s) 98%, transparent),
@@ -177,7 +177,7 @@ html { scrollbar-gutter: stable; }
 .status i { display: inline-block; width: 0.3rem; height: 0.3rem; margin-left: 0.35rem; border-radius: 50%; background: currentColor; animation: dot 1.2s infinite; }
 .status i:nth-child(3) { animation-delay: 0.2s; }
 .status i:nth-child(4) { animation-delay: 0.4s; }
-.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, #c9aaff24); animation: drift linear infinite; }
+.cloud { position: absolute; height: 2.6rem; width: 9rem; border-radius: 3rem; background: light-dark(#ffffffe6, transparent); animation: drift linear infinite; }
 .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
 .cloud::before { width: 3.6rem; height: 3.6rem; left: 1.3rem; top: -1.6rem; }
 .cloud::after { width: 2.6rem; height: 2.6rem; left: 4.6rem; top: -1rem; }
@@ -198,26 +198,26 @@ html { scrollbar-gutter: stable; }
 
 /* ---------- Day and night sky behind the page ---------- */
 :root {
-  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#fff3a8d9, #cdb2ff30), transparent 72%),
-    radial-gradient(ellipse 70rem 18rem at 50% 108%, light-dark(transparent, #7f6bd02e), transparent 70%),
+  --glows: radial-gradient(circle 22rem at 92% 2%, light-dark(#f1bf98b3, transparent), transparent 72%),
+    radial-gradient(ellipse 70rem 18rem at 50% 108%, transparent, transparent 70%),
     radial-gradient(ellipse 15rem 2.6rem at 10% 16%, light-dark(#ffffffb3, transparent), transparent),
     radial-gradient(ellipse 11rem 2.2rem at 84% 46%, light-dark(#ffffff99, transparent), transparent),
     radial-gradient(ellipse 13rem 2.4rem at 18% 78%, light-dark(#ffffff80, transparent), transparent);
-  --stars: radial-gradient(circle 1.5px at 6% 12%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 15% 40%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 2px at 24% 8%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 33% 30%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1.5px at 42% 18%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 51% 6%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 2px at 60% 36%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 68% 14%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1.5px at 77% 28%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 85% 10%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 2px at 93% 34%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 97% 20%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 10% 60%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1.5px at 47% 52%, light-dark(transparent, #ffffffcc) 98%, transparent),
-    radial-gradient(circle 1px at 72% 58%, light-dark(transparent, #ffffffcc) 98%, transparent);
+  --stars: radial-gradient(circle 1.5px at 6% 12%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 15% 40%, transparent 98%, transparent),
+    radial-gradient(circle 2px at 24% 8%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 33% 30%, transparent 98%, transparent),
+    radial-gradient(circle 1.5px at 42% 18%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 51% 6%, transparent 98%, transparent),
+    radial-gradient(circle 2px at 60% 36%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 68% 14%, transparent 98%, transparent),
+    radial-gradient(circle 1.5px at 77% 28%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 85% 10%, transparent 98%, transparent),
+    radial-gradient(circle 2px at 93% 34%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 97% 20%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 10% 60%, transparent 98%, transparent),
+    radial-gradient(circle 1.5px at 47% 52%, transparent 98%, transparent),
+    radial-gradient(circle 1px at 72% 58%, transparent 98%, transparent);
 }
 body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 /* sun glow and soft clouds by day; a pale moon glow by night */
@@ -266,7 +266,7 @@ h3 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transfor
   text-align: center; text-transform: uppercase; line-height: 1.35;
   color: var(--ink); border: 3px double var(--ink); border-radius: 10px;
   background: color-mix(in srgb, var(--ink) 7%, transparent);
-  rotate: var(--tilt, -3deg);
+  rotate: var(--tilt, -1.5deg);
 }
 .stamp { font: inherit; font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; line-height: 1.35; transition: rotate 0.25s, scale 0.25s, box-shadow 0.25s; }
 .stamp:hover, .stamp:focus-visible { rotate: 0deg; scale: 1.05; box-shadow: 0 0 28px color-mix(in srgb, var(--ink) 35%, transparent); }
@@ -275,20 +275,20 @@ h3 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transfor
 .stamp-top, .stamp-date { font-size: 0.65rem; letter-spacing: 0.18em; }
 .stamp-name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.05em; border-block: 1px solid currentColor; padding: 0.15rem 0.5rem; }
 .stamp-desc { font-size: 0.74rem; line-height: 1.45; text-transform: none; max-width: 12.5rem; margin-top: 0.2rem; }
-li:nth-child(even) > .stamp { --tilt: 3deg; }
-.red    { --ink: light-dark(#a8322d, #ff8f88); }
-.blue   { --ink: light-dark(#1f4e9c, #8ab8ff); }
-.green  { --ink: light-dark(#2d6a45, #7fd6a2); }
-.amber  { --ink: light-dark(#8a5a0a, #f5c365); }
-.violet { --ink: light-dark(#6a3d9a, #c4a1ff); }
-.teal   { --ink: light-dark(#0f6b73, #6fd6de); }
+li:nth-child(even) > .stamp { --tilt: 1.5deg; }
+.red    { --ink: light-dark(#5e0b15, #f1bf98); }
+.blue   { --ink: light-dark(#016fb9, #7cc0ee); }
+.green  { --ink: light-dark(#0a4f7e, #b1ddf1); }
+.amber  { --ink: light-dark(#a2582a, #e8a56b); }
+.violet { --ink: light-dark(#8b2a3a, #eac9c1); }
+.teal   { --ink: light-dark(#1d6f8f, #8fd0ea); }
 
 /* ---------- Opened stamp ---------- */
 #visa { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0;
   background: transparent; color: var(--text); overflow-x: hidden; overflow-y: auto; }
 #visa::backdrop { background: transparent; }
 .visa-page { position: relative; z-index: 1; display: grid; grid-template-columns: 17rem minmax(0, 36rem); gap: 3rem; align-items: start; padding: 2.5rem; }
-#visa-stamp { --tilt: -4deg; position: relative; z-index: 2; }
+#visa-stamp { --tilt: -2deg; position: relative; z-index: 2; }
 /* the sky, tinted with the color of the stamp that was opened */
 .visa-sky { position: fixed; inset: 0; z-index: 0; background: var(--glows), var(--stars), var(--sky); }
 .visa-sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 34rem at 10% 6%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 70%); }
