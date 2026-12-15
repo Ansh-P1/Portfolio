@@ -9,7 +9,18 @@ const list = $('#palette-list');
 const cover = $('#cover');
 const page = $('main');
 
+// Lay the cover exactly over the passport (cut short if the passport is taller than the screen).
+function sizeCover() {
+  const box = $('.passport').getBoundingClientRect();
+  const style = $('.doors').style;
+  style.setProperty('--x', `${box.left}px`);
+  style.setProperty('--y', `${box.top}px`);
+  style.setProperty('--w', `${box.width}px`);
+  style.setProperty('--h', `${Math.min(box.height, innerHeight - box.top - 12)}px`);
+}
+
 function finishCover() {
+  removeEventListener('resize', sizeCover);
   cover.classList.add('gone');
   page.inert = false;
 }
@@ -26,6 +37,8 @@ if (calmMotion()) {
   finishCover();
 } else {
   page.inert = true;
+  sizeCover();
+  addEventListener('resize', sizeCover);
   // Open when the page has really loaded and the loading bar has had time to fill.
   const loaded = new Promise((resolve) => {
     if (document.readyState === 'complete') resolve();
