@@ -140,6 +140,37 @@ main { position: relative; z-index: 1; }
   *, *::before { animation: none !important; transition: none !important; }
 }
 
+/* ---------- Opening cover ---------- */
+#cover { display: none; }
+.js #cover {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: var(--bg); perspective: 1600px; cursor: pointer;
+  transition: background-color 0.9s ease 0.2s;
+}
+.book { position: relative; width: min(21rem, 78vw); aspect-ratio: 5 / 7; transform-style: preserve-3d; transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1); animation: cover-in 0.8s ease-out; }
+.cover-front, .cover-back { position: absolute; inset: 0; border-radius: 6px 14px 14px 6px; backface-visibility: hidden; }
+.cover-front {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center;
+  color: #d9b76a; background: linear-gradient(135deg, #16284d, #0b1428);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.4), inset 0 0 0 7px #0b1428, inset 0 0 0 8px #d9b76a66;
+}
+.cover-back { transform: rotateY(180deg); background: var(--raised); border: 1px solid var(--line); }
+.cover-top, .cover-title { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.8rem; }
+.cover-title { font-size: 1.1rem; font-weight: 700; }
+.cover-name { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+.emblem { width: 38%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.loader { position: absolute; bottom: 2.2rem; width: 46%; height: 2px; background: #d9b76a33; overflow: hidden; }
+.loader span { display: block; height: 100%; background: #d9b76a; transform-origin: left; transform: scaleX(0); animation: load 1.4s ease-in-out forwards; }
+#cover.open { background-color: transparent; pointer-events: none; }
+#cover.open .book { transform: rotateY(-172deg); animation: none; }
+#cover.gone { display: none; }
+@keyframes load { to { transform: scaleX(1); } }
+@keyframes cover-in { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
+.js .passport { transition: scale 1.2s ease, opacity 1s ease; }
+.js:has(#cover:not(.gone)) .passport { scale: 0.94; opacity: 0.4; }
+.js:has(#cover.open) .passport { scale: 1; opacity: 1; }
+
 /* ---------- Passport ---------- */
 ul { list-style: none; }
 h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; }

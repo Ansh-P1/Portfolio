@@ -5,6 +5,37 @@ const palette = $('#palette');
 const input = $('#palette-input');
 const list = $('#palette-list');
 
+/* ---------- Opening cover ---------- */
+const cover = $('#cover');
+const page = $('main');
+
+function finishCover() {
+  cover.classList.add('gone');
+  page.inert = false;
+}
+
+function openCover() {
+  if (cover.classList.contains('open')) return;
+  cover.classList.add('open');
+  setTimeout(finishCover, calmMotion() ? 0 : 1500);
+}
+
+function calmMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+if (calmMotion()) {
+  finishCover();
+} else {
+  page.inert = true;
+  // Open when the page has really loaded and the loading bar has had time to fill.
+  const loaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([loaded, new Promise((resolve) => setTimeout(resolve, 1500))]).then(openCover);
+  cover.addEventListener('click', openCover);
+  addEventListener('keydown', openCover, { once: true });
+}
+
 /* ---------- Actions ---------- */
 function toggleTheme() {
   const dark = root.dataset.theme
